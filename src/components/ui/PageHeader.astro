@@ -1,0 +1,38 @@
+---
+import Badge from "./Badge.astro";
+
+interface Props {
+    badge: string;
+    title: string;
+    highlight: string;
+    description: string;
+}
+
+const { badge, title, highlight, description } = Astro.props;
+---
+
+<header class="relative pt-16 pb-14 md:pt-20 md:pb-16 overflow-hidden border-b border-white/[0.06]">
+    <!-- Grid & Ambient Orbs -->
+    <div class="hero-grid opacity-70"></div>
+    <div
+        class="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[640px] h-[340px] bg-primary/20 rounded-full blur-[130px]"
+    >
+    </div>
+    <div
+        class="pointer-events-none absolute top-10 right-[10%] w-[260px] h-[260px] bg-accent/10 rounded-full blur-[100px]"
+    >
+    </div>
+
+    <div class="container-custom relative z-10 text-center max-w-3xl mx-auto">
+        <div class="mb-5">
+            <Badge text={badge} />
+        </div>
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white mb-5 leading-[1.1]">
+            {title} <span class="text-gradient">{highlight}</span>
+        </h1>
+        <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+            {description}
+        </p>
+        <div class="w-20 h-[2px] bg-linear-to-r from-primary via-primary-light to-accent mx-auto mt-8 rounded-full"></div>
+    </div>
+</header>

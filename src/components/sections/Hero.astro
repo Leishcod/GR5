@@ -1,64 +1,124 @@
 ---
 import Button from "../ui/Button.astro";
 import Badge from "../ui/Badge.astro";
+import { members } from "../../data/tralaleritos";
 ---
 
 <section
-    class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden"
+    class="relative min-h-[calc(100vh-5rem)] flex items-center py-16 lg:py-24 overflow-hidden border-b border-white/[0.06]"
 >
-    <!-- Dynamic Background Glow -->
+    <!-- Grid & Drifting Ambient Orbs -->
+    <div class="hero-grid"></div>
     <div
-        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/20 rounded-full blur-[120px] -z-10 animate-pulse"
+        class="pointer-events-none absolute -top-32 left-[12%] w-[540px] h-[540px] bg-primary/20 rounded-full blur-[130px] animate-orb"
+    >
+    </div>
+    <div
+        class="pointer-events-none absolute bottom-[-120px] right-[8%] w-[460px] h-[460px] bg-accent/12 rounded-full blur-[130px] animate-orb-delayed"
     >
     </div>
 
-    <div class="container mx-auto px-6 text-center z-10">
-        <div class="mb-6 fade-in" style="animation-delay: 0.1s;">
-            <Badge text="Así va a ser" />
+    <div class="container-custom relative z-10 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <!-- Left Content -->
+            <div class="lg:col-span-7 text-center lg:text-left">
+                <div class="mb-6 animate-fade-in">
+                    <Badge text="Así va a ser • Existentes desde 2023" />
+                </div>
+
+                <h1
+                    class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.06] mb-6 text-white animate-slide-up"
+                >
+                    Bienvenidos a <br />
+                    <span class="text-gradient">Los Tralaleritos</span>
+                </h1>
+
+                <p
+                    class="text-base sm:text-lg md:text-xl text-slate-300/85 max-w-xl mx-auto lg:mx-0 mb-9 leading-relaxed font-light animate-slide-up"
+                    style="animation-delay: 0.1s;"
+                >
+                    Un grupito peruano de 5 amigos unidos desde el colegio para
+                    las grandes aventuras de la vida, salidas memorables y
+                    anécdotas que quedan para la historia.
+                </p>
+
+                <div
+                    class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10 animate-slide-up"
+                    style="animation-delay: 0.18s;"
+                >
+                    <Button href="/nosotros" variant="primary">
+                        Conocer al Grupito
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                        </svg>
+                    </Button>
+                    <Button href="/amigo-secreto" variant="secondary">
+                        Jugar Amigo Secreto
+                    </Button>
+                </div>
+
+                <!-- Mini Member Strip -->
+                <div
+                    class="inline-flex items-center gap-3.5 px-4 py-2.5 rounded-2xl bg-white/[0.03] border border-white/[0.08] backdrop-blur-md animate-fade-in"
+                    style="animation-delay: 0.25s;"
+                >
+                    <div class="flex -space-x-2">
+                        {
+                            members.map((m) => (
+                                <span
+                                    title={m.name}
+                                    class="w-8 h-8 rounded-full bg-surface-elevated border border-white/20 text-[11px] font-bold text-primary-light flex items-center justify-center"
+                                >
+                                    {m.shortName[0]}
+                                </span>
+                            ))
+                        }
+                    </div>
+                    <div class="text-left text-xs">
+                        <p class="text-white font-semibold">5 Integrantes Oficiales</p>
+                        <p class="text-slate-400">Hermandad peruana activa</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Visual Frame (Razor-thin gradient border inspired by Innovathon) -->
+            <div class="lg:col-span-5 relative max-w-md mx-auto w-full animate-fade-in" style="animation-delay: 0.15s;">
+                <div
+                    class="pointer-events-none absolute -inset-6 bg-linear-to-tr from-primary/30 via-purple-500/20 to-accent/25 rounded-[2.5rem] blur-3xl opacity-60"
+                >
+                </div>
+
+                <div
+                    class="relative rounded-[2rem] p-[1.5px] bg-linear-to-br from-primary via-purple-400/60 to-accent shadow-2xl"
+                >
+                    <div class="rounded-[calc(2rem-1.5px)] bg-[#0b0b13] p-2.5">
+                        <div class="relative aspect-[4/4.3] rounded-[1.45rem] overflow-hidden group">
+                            <img
+                                src="/laura.jpeg"
+                                alt="Los Tralaleritos - Foto grupal"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            />
+                            <div
+                                class="absolute inset-0 bg-linear-to-t from-[#08080e]/90 via-transparent to-transparent"
+                            >
+                            </div>
+
+                            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3">
+                                <div class="px-3.5 py-2 rounded-xl bg-black/70 backdrop-blur-md border border-white/15">
+                                    <p class="text-xs font-bold text-white">Los Tralaleritos</p>
+                                    <p class="text-[11px] text-slate-300">Edición Oficial • Perú</p>
+                                </div>
+                                <a
+                                    href="/salidas"
+                                    class="px-3.5 py-2 rounded-xl bg-primary/85 hover:bg-primary text-xs font-semibold text-white backdrop-blur-md transition-colors"
+                                >
+                                    Ver salidas →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-
-        <h1
-            class="text-5xl md:text-7xl font-bold tracking-tighter mb-6 fade-in text-white"
-            style="animation-delay: 0.2s;"
-        >
-            Bienvenidos a <br />
-            <span class="text-gradient">Los Tralaleritos</span>
-        </h1>
-
-        <p
-            class="text-xl text-gray-400 max-w-2xl mx-auto mb-10 fade-in"
-            style="animation-delay: 0.3s;"
-        >
-            Existentes desde 2023
-        </p>
-
-        <div
-            class="flex flex-col sm:flex-row items-center justify-center gap-4 fade-in"
-            style="animation-delay: 0.4s;"
-        >
-            <Button href="#salidas" variant="primary">
-                Nuestras Salidas
-            </Button>
-            <Button href="#nosotros" variant="secondary"> Conócenos </Button>
-        </div>
-    </div>
-
-    <!-- Scroll Indicator -->
-    <div
-        class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-50"
-    >
-        <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="h-6 w-6 text-white"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-        >
-            <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-        </svg>
     </div>
 </section>

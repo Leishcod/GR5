@@ -1,126 +1,175 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Navbar from "../components/shared/Navbar.astro";
-import Footer from "../components/shared/Footer.astro";
 import Hero from "../components/sections/Hero.astro";
-import AmigoSecreto from "../components/sections/AmigoSecreto.astro";
-import Card from "../components/ui/Card.astro";
+import SectionHeader from "../components/ui/SectionHeader.astro";
+import Button from "../components/ui/Button.astro";
+import { homeStats } from "../data/tralaleritos";
+
+const quickSections = [
+	{
+		href: "/nosotros",
+		tag: "El Equipo",
+		title: "Sobre Nosotros",
+		description:
+			"Conoce la historia de los 5 integrantes fundadores, nuestros roles dentro del grupito y lo que nos une desde el 2023.",
+		cta: "Explorar integrantes",
+		icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" /></svg>`,
+	},
+	{
+		href: "/salidas",
+		tag: "Bitácora",
+		title: "Nuestras Salidas",
+		description:
+			"Revive los mejores momentos, desde la despedida colegial y el Antitonazo hasta las salidas donde brillaron las fallas.",
+		cta: "Ver galería y archivo",
+		icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 0 1 5.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 0 0-1.134-.175 2.31 2.31 0 0 1-1.64-1.055l-.822-1.316a2.192 2.192 0 0 0-1.736-1.039 48.774 48.774 0 0 0-5.232 0 2.192 2.192 0 0 0-1.736 1.039l-.821 1.316Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM18.75 10.5h.008v.008h-.008V10.5Z" /></svg>`,
+	},
+	{
+		href: "/amigo-secreto",
+		tag: "Interactivo",
+		title: "Amigo Secreto",
+		description:
+			"Sorteo automático sin spoilers con los 5 integrantes precargados, presupuesto personalizable y revelación privada.",
+		cta: "Iniciar sorteo",
+		icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 1 0 9.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1 1 14.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z" /></svg>`,
+	},
+	{
+		href: "/contacto",
+		tag: "Comunidad",
+		title: "Contacto & Redes",
+		description:
+			"Síguenos en nuestras cuentas oficiales o arma una propuesta de plan para la próxima aventura del grupito.",
+		cta: "Conectar ahora",
+		icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 0 1 .865-.501 48.172 48.172 0 0 0 3.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z" /></svg>`,
+	},
+];
 ---
 
-<Layout title="Los Tralaleritos | Página Oficial">
-	<Navbar />
+<Layout title="Los Tralaleritos | Inicio">
+	<Hero />
 
-	<main>
-		<Hero />
-
-		<!-- Section: Nosotros -->
-		<section id="nosotros" class="py-24 bg-zinc-900/50">
-			<div class="container mx-auto px-6">
-				<div
-					class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center"
-				>
-					<!-- Text Content -->
-					<div class="text-left">
-						<h2
-							class="text-3xl md:text-5xl font-bold mb-6 text-white"
-						>
-							Sobre <span class="text-primary">Nosotros</span>
-						</h2>
-						<p class="text-gray-400 text-lg leading-relaxed mb-6">
-							Somos un grupito conformado por 6 hombres totalmente
-							masculinos. Estamos dispuestos a las grandes
-							aventuras de la vida, dentro de nuestro querido
-							Perú.
-						</p>
-
-						<div class="mb-6">
-							<h3 class="text-white text-xl font-bold mb-2">
-								Integrantes:
-							</h3>
-							<ul
-								class="text-gray-400 text-lg space-y-1 ml-4 list-disc marker:text-primary"
-							>
-								<li>Leonel Cruzado</li>
-								<li>Oscar Castañeda</li>
-								<li>Ricardo Moreno</li>
-								<li>Danghelo Rodriguez</li>
-								<li>Eduardo Quispe</li>
-								<li>Franco Gutierrez</li>
-							</ul>
+	<!-- General Stats Overview -->
+	<section class="py-16 md:py-20 relative">
+		<div class="container-custom">
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-5 reveal-stagger">
+				{
+					homeStats.map((stat) => (
+						<div class="glow-card p-6 text-center">
+							<p class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gradient mb-2">
+								{stat.value}
+							</p>
+							<p class="text-sm sm:text-base font-semibold text-white">
+								{stat.label}
+							</p>
+							<p class="text-xs text-slate-400 mt-1">
+								{stat.sublabel}
+							</p>
 						</div>
-
-						<p class="text-gray-400 text-lg leading-relaxed">
-							Nos apasiona explorar nuevos lugares y crear
-							recuerdos inolvidables.
-						</p>
-					</div>
-
-					<!-- Image Content -->
-					<div class="relative group max-w-sm mx-auto">
-						<div
-							class="absolute -inset-1 bg-gradient-to-r from-primary to-purple-600 rounded-2xl blur opacity-25 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"
-						>
-						</div>
-						<div
-							class="relative aspect-square rounded-2xl overflow-hidden shadow-2xl"
-						>
-							<img
-								src="/laura.jpeg"
-								alt="Grupo de amigos"
-								class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-500"
-							/>
-						</div>
-					</div>
-				</div>
+					))
+				}
 			</div>
-		</section>
+		</div>
+	</section>
 
-		<section id="salidas" class="py-24">
-			<div class="container mx-auto px-6">
-				<div class="text-center mb-16">
-					<h2 class="text-3xl md:text-5xl font-bold mb-4 text-white">
-						Nuestras <span class="text-primary">Salidas</span>
+	<!-- General Summary & Section Portals -->
+	<section class="py-16 md:py-24 relative">
+		<div
+			class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[380px] bg-primary/10 rounded-full blur-[140px]"
+		>
+		</div>
+
+		<div class="container-custom relative z-10">
+			<SectionHeader
+				overline="Panorama General"
+				title="Explora nuestro"
+				highlight="Espacio Oficial"
+				subtitle="Cada rincón del grupito ahora vive en su propia pestaña. Elige a dónde quieres ir."
+				align="center"
+			/>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal-stagger">
+				{
+					quickSections.map((item) => (
+						<a
+							href={item.href}
+							class="glow-card p-7 md:p-8 flex flex-col justify-between group"
+						>
+							<div>
+								<div class="flex items-center justify-between gap-3 mb-5">
+									<div class="w-12 h-12 rounded-xl bg-primary/15 border border-primary/30 text-primary-light flex items-center justify-center group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all duration-300">
+										<Fragment set:html={item.icon} />
+									</div>
+									<span class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.04] text-slate-300 border border-white/10">
+										{item.tag}
+									</span>
+								</div>
+
+								<h3 class="text-2xl font-bold text-white mb-2.5 group-hover:text-primary-light transition-colors">
+									{item.title}
+								</h3>
+								<p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-6">
+									{item.description}
+								</p>
+							</div>
+
+							<div class="inline-flex items-center gap-2 text-sm font-semibold text-primary-light group-hover:text-accent transition-colors">
+								<span>{item.cta}</span>
+								<svg
+									xmlns="http://www.w3.org/2000/svg"
+									class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5"
+									fill="none"
+									viewBox="0 0 24 24"
+									stroke="currentColor"
+									stroke-width="2"
+								>
+									<path
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+									/>
+								</svg>
+							</div>
+						</a>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<!-- Highlight Banner CTA -->
+	<section class="pb-24 pt-6 relative">
+		<div class="container-custom reveal">
+			<div class="glow-card p-8 sm:p-12 md:p-14 text-center relative overflow-hidden">
+				<div
+					class="pointer-events-none absolute -top-24 -left-24 w-72 h-72 bg-primary/20 rounded-full blur-[100px]"
+				>
+				</div>
+				<div
+					class="pointer-events-none absolute -bottom-24 -right-24 w-72 h-72 bg-accent/15 rounded-full blur-[100px]"
+				>
+				</div>
+
+				<div class="relative z-10 max-w-2xl mx-auto">
+					<span class="inline-block text-xs font-bold uppercase tracking-[0.22em] text-accent mb-3">
+						Temporada de Intercambio
+					</span>
+					<h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">
+						¿Listos para el <span class="text-gradient">Amigo Secreto</span>?
 					</h2>
-					<p class="text-gray-400 max-w-2xl mx-auto">
-						Instantes en los que nos relajamos y nos olvidamos del
-						sufrimiento.
+					<p class="text-slate-300/85 text-base sm:text-lg mb-8 font-light">
+						Ya tenemos a los 5 integrantes cargados y listos para
+						sortear sin trampas ni spoilers.
 					</p>
-				</div>
-
-				<!-- Grid de Tarjetas -->
-				<div
-					class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-				>
-					<Card
-						title="Despedida colegial"
-						date="Diciembre del 2023"
-						description="El grupito se preparaba para decrile ADIÓS al colegio. Además un miembro no estaba presente porque siempre será falla."
-						image="/chau.jpeg"
-					/>
-					<Card
-						title="Antitonazo"
-						date="Diciembre del 2025"
-						description="Salida entre una gran cantidad de miembros (incluído el grupito)."
-						image="/dec.jpeg"
-					/>
-					<Card
-						title="Coney Park 2026"
-						date="Enero del 2026"
-						description="Una salida entre 2 de los miembros más fieles y el único más falla."
-						image="/falla.jpg"
-					/>
-					<Card
-						title="Salida de san valentin"
-						date="Febrero del 2026"
-						description="Ni siquiera salimos, fuimos tremendas fallas."
-						image="https://elcomercio.pe/resizer/v2/R6OD2M5MBJHUNEIQTBITM4GG4I.jpg?auth=7a7acdafe4025cc5f80f3c3e0914681b240f916f51cf688591a1488e5c52c960&width=980&quality=75&smart=true"
-					/>
+					<div class="flex flex-wrap justify-center gap-4">
+						<Button href="/amigo-secreto" variant="primary">
+							Abrir Amigo Secreto
+						</Button>
+						<Button href="/salidas" variant="outline">
+							Ver Salidas Anteriores
+						</Button>
+					</div>
 				</div>
 			</div>
-		</section>
-
-		<AmigoSecreto />
-	</main>
-
-	<Footer />
+		</div>
+	</section>
 </Layout>

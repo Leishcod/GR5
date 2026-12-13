@@ -1,35 +1,63 @@
 ---
 import "../styles/global.css";
+import Navbar from "../components/shared/Navbar.astro";
+import Footer from "../components/shared/Footer.astro";
 
 interface Props {
     title: string;
+    description?: string;
 }
 
-const { title } = Astro.props;
+const {
+    title,
+    description = "Sitio web oficial de Los Tralaleritos — Aventuras, salidas y hermandad desde el 2023 en Perú.",
+} = Astro.props;
 ---
 
 <!doctype html>
 <html lang="es">
     <head>
         <meta charset="UTF-8" />
-        <meta name="description" content="Sitio web de Los Tralaleritos" />
-        <meta name="viewport" content="width=device-width" />
-
-        <!-- <link rel="icon" type="image/svg+xml" href="/favicon.svg" /> -->
-
-        <link rel="icon" type="image/png" href="GrupoIcon.png" />
+        <meta name="description" content={description} />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="icon" type="image/png" href="/GrupoIcon.png" />
         <meta name="generator" content={Astro.generator} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
             rel="stylesheet"
         />
         <title>{title}</title>
     </head>
-    <body
-        class="bg-background text-white font-sans antialiased selection:bg-primary selection:text-white"
-    >
-        <slot />
+    <body class="min-h-screen flex flex-col bg-background text-white font-sans antialiased">
+        <div class="bg-noise" aria-hidden="true"></div>
+        <Navbar />
+        <main class="flex-grow relative z-10">
+            <slot />
+        </main>
+        <Footer />
+
+        <!-- Scroll Reveal Observer -->
+        <script>
+            const initReveal = () => {
+                const observer = new IntersectionObserver(
+                    (entries) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add("visible");
+                            }
+                        });
+                    },
+                    { threshold: 0.08, rootMargin: "0px 0px -30px 0px" },
+                );
+
+                document
+                    .querySelectorAll(".reveal, .reveal-stagger")
+                    .forEach((el) => observer.observe(el));
+            };
+
+            initReveal();
+        </script>
     </body>
 </html>
