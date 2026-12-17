@@ -1,123 +1,131 @@
 export interface Member {
+    number: number;
     name: string;
     shortName: string;
+    apodo: string;
     role: string;
-    bio: string;
-    badge: string;
-    accentClass: string;
+    dato: string;
+    frase: string;
+    tiltClass: string;
+    photo?: string;
     instagram?: string;
 }
 
 export interface Salida {
     id: string;
+    pageNumber: number;
     title: string;
     date: string;
-    year: string;
-    tag: string;
-    fallometro: string;
     description: string;
-    image: string;
-    featured?: boolean;
+    /** Ruta en /public o null cuando nadie salió y queda el hueco vacío en el álbum */
+    image: string | null;
+    emptyPhotoCaption?: string;
+    /** Números de lámina (1 al 5) de quienes sí asistieron; el resto aparece como hueco FALLA */
+    attendees: number[];
+    tiltClass: string;
 }
 
 export const members: Member[] = [
     {
+        number: 1,
         name: "Leonel Cruzado",
         shortName: "Leonel",
-        role: "Developer & Fundador",
-        bio: "El arquitecto digital del grupito. Si hay plan o código que armar, ahí está presente.",
-        badge: "Dev Oficial",
-        accentClass: "from-violet-500/25 to-indigo-500/25 text-violet-300 border-violet-500/30",
+        apodo: "Leo",
+        role: "El que armó la web",
+        dato: "Si hay plan o código que sacar adelante, aparece fijo.",
+        frase: "Confirmo, pero lleguen temprano.",
+        tiltClass: "tilt-left-sm",
         instagram: "https://www.instagram.com/leonl_chz/",
     },
     {
+        number: 2,
         name: "Oscar Castañeda",
         shortName: "Oscar",
-        role: "Miembro Fundador",
-        bio: "Siempre listo para las grandes aventuras y para mantener la moral del equipo al tope.",
-        badge: "OG 2023",
-        accentClass: "from-sky-500/25 to-cyan-500/25 text-sky-300 border-sky-500/30",
+        apodo: "Oscar",
+        role: "Fijo en los planes",
+        dato: "De los que no arrugan cuando toca salir a pasear o conversar horas.",
+        frase: "Ya estoy saliendo (recién se levanta).",
+        tiltClass: "tilt-right-sm",
     },
     {
+        number: 3,
         name: "Ricardo Moreno",
         shortName: "Ricardo",
-        role: "Estratega de Planes",
-        bio: "Pieza clave en las reuniones épicas y en las conversaciones que se extienden horas.",
-        badge: "OG 2023",
-        accentClass: "from-emerald-500/25 to-teal-500/25 text-emerald-300 border-emerald-500/30",
+        apodo: "Richi",
+        role: "El de las conversas largas",
+        dato: "Convierte cualquier sentada rápida en tertulia de tres horas.",
+        frase: "Un ratito nomás y nos vamos.",
+        tiltClass: "tilt-left-md",
     },
     {
+        number: 4,
         name: "Danghelo Rodriguez",
         shortName: "Danghelo",
-        role: "Espíritu Aventurero",
-        bio: "Dispuesto a cruzar Lima o el Perú entero cuando la salida realmente vale la pena.",
-        badge: "OG 2023",
-        accentClass: "from-amber-500/25 to-orange-500/25 text-amber-300 border-amber-500/30",
+        apodo: "Danghelo",
+        role: "Viajero de rutas largas",
+        dato: "Cruza medio Lima si el plan vale la pena y hay buena junta.",
+        frase: "Pasen ubicación exacta.",
+        tiltClass: "tilt-right-md",
     },
     {
+        number: 5,
         name: "Franco Gutierrez",
         shortName: "Franco",
-        role: "Leyenda del Grupo",
-        bio: "Parte indispensable de los 5 originales desde la época colegial hasta las nuevas etapas.",
-        badge: "OG 2023",
-        accentClass: "from-blue-500/25 to-purple-500/25 text-blue-300 border-blue-500/30",
+        apodo: "Franco",
+        role: "Clásico desde el cole",
+        dato: "Presente desde las épocas del uniforme azul con amarillo.",
+        frase: "Avísenme con tiempo pe.",
+        tiltClass: "tilt-left-sm",
     },
 ];
 
+// Orden estrictamente cronológico (páginas del álbum)
 export const salidas: Salida[] = [
     {
         id: "despedida-colegial",
-        title: "Despedida Colegial",
+        pageNumber: 1,
+        title: "Despedida colegial",
         date: "Diciembre del 2023",
-        year: "2023",
-        tag: "El Origen",
-        fallometro: "1 baja reportada",
         description:
-            "El grupito se preparaba para decirle ADIÓS al colegio. Además un miembro no estaba presente porque siempre será falla.",
+            "El grupito despidiéndose del colegio con el buzo puesto. Uno no salió en el encuadre porque siempre será falla.",
         image: "/chau.jpeg",
-        featured: true,
+        attendees: [1, 2, 3, 5],
+        tiltClass: "tilt-left-sm",
     },
     {
         id: "antitonazo",
+        pageNumber: 2,
         title: "Antitonazo",
         date: "Diciembre del 2025",
-        year: "2025",
-        tag: "Reencuentro Épico",
-        fallometro: "Asistencia masiva",
         description:
-            "Salida entre una gran cantidad de miembros (incluido el grupito al mando de la noche).",
+            "Reencuentro a fin de año con mesa llena, vasos de colores y toda la gentita reunida.",
         image: "/dec.jpeg",
-        featured: true,
+        attendees: [1, 2, 3, 4, 5],
+        tiltClass: "tilt-right-sm",
     },
     {
         id: "coney-park-2026",
+        pageNumber: 3,
         title: "Coney Park 2026",
         date: "Enero del 2026",
-        year: "2026",
-        tag: "Arcade & Juegos",
-        fallometro: "2 fieles + 1 falla",
         description:
-            "Una salida entre 2 de los miembros más fieles y el único más falla.",
+            "Tarde de juegos entre 2 de los más fieles del grupo y el único más falla.",
         image: "/falla.jpg",
+        attendees: [1, 2, 4],
+        tiltClass: "tilt-left-sm",
     },
     {
         id: "san-valentin-2026",
+        pageNumber: 4,
         title: "Salida de San Valentín",
         date: "Febrero del 2026",
-        year: "2026",
-        tag: "Falla Histórica",
-        fallometro: "100% Fallas",
         description:
-            "Ni siquiera salimos, fuimos tremendas fallas. Queda registrada para la historia.",
-        image: "https://elcomercio.pe/resizer/v2/R6OD2M5MBJHUNEIQTBITM4GG4I.jpg?auth=7a7acdafe4025cc5f80f3c3e0914681b240f916f51cf688591a1488e5c52c960&width=980&quality=75&smart=true",
+            "Ni siquiera salimos, fuimos tremendas fallas. Queda el hueco en el álbum para que no se olvide.",
+        image: null,
+        emptyPhotoCaption: "Hueco sin foto: nadie salió ese día",
+        attendees: [],
+        tiltClass: "tilt-right-sm",
     },
-];
-
-export const homeStats = [
-    { value: "5", label: "Integrantes Oficiales", sublabel: "Desde el colegio" },
-    { value: "2023", label: "Año de Fundación", sublabel: "Perú" },
-    { value: "+4", label: "Salidas Registradas", sublabel: "Y contando..." },
-    { value: "100%", label: "Hermandad", sublabel: "(Con algunas fallas)" },
 ];
 
 export const navLinks = [

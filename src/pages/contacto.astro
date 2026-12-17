@@ -1,214 +1,162 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import PageHeader from "../components/ui/PageHeader.astro";
 ---
 
 <Layout
-    title="Contacto | Los Tralaleritos"
-    description="Conecta con Los Tralaleritos en sus redes oficiales o propón la próxima salida."
+    title="Contacto — Los Tralaleritos"
+    description="Instagram de Los Tralaleritos y generador de planes para la próxima salida del grupo."
 >
-    <PageHeader
-        badge="Comunidad & Redes"
-        title="Conecta con"
-        highlight="Nosotros"
-        description="Síguenos en nuestras cuentas oficiales o arma una propuesta de plan para la próxima aventura del grupito."
-    />
+    <div class="container-cosmic">
+        <header class="mb-10 max-w-2xl">
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-white mb-3">
+                Contacto y <span class="text-gradient">Próximo Plan</span>
+            </h1>
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+                Dónde encontrarnos en redes y una ficha rápida para mandar el
+                próximo plan al WhatsApp del grupo sin excusas.
+            </p>
+        </header>
 
-    <section class="py-16 md:py-24 relative">
-        <div class="container-custom max-w-6xl">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-                <!-- Left Column: Social Cards -->
-                <div class="lg:col-span-5 space-y-5 reveal-stagger">
-                    <a
-                        href="https://www.instagram.com/grupitode5_priv/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="glow-card p-6 flex items-center justify-between gap-4 group block"
-                    >
-                        <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-2xl bg-linear-to-br from-pink-500/20 to-purple-500/20 border border-pink-500/30 text-pink-300 flex items-center justify-center shrink-0">
-                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z" />
-                                </svg>
-                            </div>
-                            <div>
-                                <p class="text-xs uppercase tracking-wider text-pink-300 font-semibold">
-                                    Cuenta Privada del Grupo
-                                </p>
-                                <h2 class="text-lg font-bold text-white group-hover:text-primary-light transition-colors">
-                                    @grupitode5_priv
-                                </h2>
-                                <p class="text-xs text-slate-400">
-                                    Archivo exclusivo en Instagram
-                                </p>
-                            </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Columna izquierda: Tarjetas luminosas de Instagram -->
+            <section class="lg:col-span-5 space-y-5" aria-label="Cuentas de Instagram">
+                <a
+                    href="https://www.instagram.com/grupitode5_priv/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="cosmic-card p-6 block group tilt-left-sm"
+                >
+                    <div class="flex items-center gap-4 mb-3">
+                        <div class="w-12 h-12 rounded-2xl bg-linear-to-br from-orchid/30 to-primary/30 border border-orchid/45 text-orchid flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(192,132,252,0.3)]">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z" />
+                            </svg>
                         </div>
-                        <svg class="w-5 h-5 text-slate-500 group-hover:text-white group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                        </svg>
-                    </a>
-
-                    <a
-                        href="https://www.instagram.com/leonl_chz/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="glow-card p-6 flex items-center justify-between gap-4 group block"
-                    >
-                        <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-2xl bg-primary/20 border border-primary/35 text-primary-light flex items-center justify-center shrink-0">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" />
-                                </svg>
-                            </div>
-                            <div>
-                                <p class="text-xs uppercase tracking-wider text-primary-light font-semibold">
-                                    IG Developer
-                                </p>
-                                <h2 class="text-lg font-bold text-white group-hover:text-primary-light transition-colors">
-                                    @leonl_chz
-                                </h2>
-                                <p class="text-xs text-slate-400">
-                                    Leonel Cruzado • Desarrollador web
-                                </p>
-                            </div>
-                        </div>
-                        <svg class="w-5 h-5 text-slate-500 group-hover:text-white group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                        </svg>
-                    </a>
-
-                    <button
-                        type="button"
-                        data-fb-toast
-                        class="w-full text-left glow-card p-6 flex items-center justify-between gap-4 group cursor-pointer"
-                    >
-                        <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/30 text-sky-300 flex items-center justify-center shrink-0">
-                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95Z" />
-                                </svg>
-                            </div>
-                            <div>
-                                <p class="text-xs uppercase tracking-wider text-sky-300 font-semibold">
-                                    Página de Facebook
-                                </p>
-                                <h2 class="text-lg font-bold text-white group-hover:text-sky-300 transition-colors">
-                                    Los Tralaleritos FB
-                                </h2>
-                                <p class="text-xs text-slate-400">
-                                    Haz clic para consultar disponibilidad
-                                </p>
-                            </div>
-                        </div>
-                        <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/5 text-slate-400 border border-white/10">
-                            Ver estado
-                        </span>
-                    </button>
-                </div>
-
-                <!-- Right Column: Plan Proposal Generator -->
-                <div class="lg:col-span-7 reveal">
-                    <div class="glow-card p-7 sm:p-9">
-                        <div class="mb-6">
-                            <span class="text-xs font-bold uppercase tracking-[0.2em] text-accent">
-                                Arma el Plan
-                            </span>
-                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">
-                                Propón la próxima salida
+                        <div>
+                            <h2 class="font-display font-extrabold text-xl text-white group-hover:text-orchid transition-colors">
+                                @grupitode5_priv
                             </h2>
-                            <p class="text-sm text-slate-400 mt-1.5">
-                                Completa los datos y genera un mensaje listo para
-                                mandarlo al grupo de WhatsApp o por DM de Instagram.
+                            <p class="text-xs font-semibold text-secondary">
+                                Instagram privado del grupo
                             </p>
                         </div>
-
-                        <form id="plan-form" class="space-y-4">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label
-                                        for="plan-author"
-                                        class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2"
-                                    >
-                                        Tu Nombre
-                                    </label>
-                                    <input
-                                        id="plan-author"
-                                        type="text"
-                                        required
-                                        placeholder="Ej. Leonel"
-                                        class="w-full bg-black/45 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-primary transition-colors"
-                                    />
-                                </div>
-                                <div>
-                                    <label
-                                        for="plan-date"
-                                        class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2"
-                                    >
-                                        Fecha tentativa
-                                    </label>
-                                    <input
-                                        id="plan-date"
-                                        type="text"
-                                        required
-                                        placeholder="Ej. Este sábado 7pm"
-                                        class="w-full bg-black/45 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-primary transition-colors"
-                                    />
-                                </div>
-                            </div>
-
-                            <div>
-                                <label
-                                    for="plan-place"
-                                    class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2"
-                                >
-                                    Lugar o actividad
-                                </label>
-                                <input
-                                    id="plan-place"
-                                    type="text"
-                                    required
-                                    placeholder="Ej. Coney Park, Parrillada, Cine o Ruta por Lima"
-                                    class="w-full bg-black/45 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-primary transition-colors"
-                                />
-                            </div>
-
-                            <div>
-                                <label
-                                    for="plan-notes"
-                                    class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2"
-                                >
-                                    Mensaje adicional (opcional)
-                                </label>
-                                <textarea
-                                    id="plan-notes"
-                                    rows="3"
-                                    placeholder="Ej. Prohibido ser falla esta vez..."
-                                    class="w-full bg-black/45 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-primary transition-colors resize-none"
-                                ></textarea>
-                            </div>
-
-                            <div class="pt-2 flex flex-col sm:flex-row gap-3">
-                                <button
-                                    type="submit"
-                                    class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-white btn-glow cursor-pointer"
-                                >
-                                    <span id="plan-submit-label">Copiar convocatoria para el grupo</span>
-                                </button>
-                                <a
-                                    href="https://www.instagram.com/grupitode5_priv/"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="inline-flex items-center justify-center px-5 py-3.5 rounded-xl font-semibold text-sm bg-white/[0.06] hover:bg-white/[0.12] text-white border border-white/10 transition-colors"
-                                >
-                                    Abrir IG
-                                </a>
-                            </div>
-                        </form>
                     </div>
-                </div>
-            </div>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        El archivo donde guardamos las fotos y recuerdos de cada junta.
+                    </p>
+                </a>
+
+                <a
+                    href="https://www.instagram.com/leonl_chz/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="cosmic-card p-6 block group tilt-right-sm"
+                >
+                    <div class="flex items-center gap-4 mb-3">
+                        <div class="w-12 h-12 rounded-2xl bg-linear-to-br from-primary/35 to-cyan/25 border border-secondary/45 text-cyan flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(56,189,248,0.25)]">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="font-display font-extrabold text-xl text-white group-hover:text-cyan transition-colors">
+                                @leonl_chz
+                            </h2>
+                            <p class="text-xs font-semibold text-cyan">
+                                Leonel Cruzado — Developer
+                            </p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        El pata que armó y diseñó esta colección web del grupo.
+                    </p>
+                </a>
+            </section>
+
+            <!-- Columna derecha: Armar próxima salida -->
+            <section class="lg:col-span-7 cosmic-card p-6 sm:p-9" aria-labelledby="plan-titulo">
+                <h2 id="plan-titulo" class="font-display font-extrabold text-2xl sm:text-3xl text-white mb-2">
+                    Armar la próxima salida
+                </h2>
+                <p class="text-sm text-slate-400 mb-6">
+                    Completa los datos y copia el mensaje listo para pegarlo en el grupo de WhatsApp.
+                </p>
+
+                <form id="plan-form" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label
+                                for="plan-author"
+                                class="block font-display font-bold text-xs uppercase tracking-wider text-secondary mb-2"
+                            >
+                                Quién propone
+                            </label>
+                            <input
+                                id="plan-author"
+                                type="text"
+                                required
+                                placeholder="Ej. Oscar"
+                                class="w-full bg-black/45 border border-white/15 focus:border-secondary rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none transition-colors"
+                            />
+                        </div>
+                        <div>
+                            <label
+                                for="plan-date"
+                                class="block font-display font-bold text-xs uppercase tracking-wider text-secondary mb-2"
+                            >
+                                Cuándo caemos
+                            </label>
+                            <input
+                                id="plan-date"
+                                type="text"
+                                required
+                                placeholder="Ej. Sábado 7 pm"
+                                class="w-full bg-black/45 border border-white/15 focus:border-secondary rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none transition-colors"
+                            />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label
+                            for="plan-place"
+                            class="block font-display font-bold text-xs uppercase tracking-wider text-secondary mb-2"
+                        >
+                            Plan o punto de encuentro
+                        </label>
+                        <input
+                            id="plan-place"
+                            type="text"
+                            required
+                            placeholder="Ej. Pollería, Coney Park o bajada a Miraflores"
+                            class="w-full bg-black/45 border border-white/15 focus:border-secondary rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none transition-colors"
+                        />
+                    </div>
+
+                    <div>
+                        <label
+                            for="plan-notes"
+                            class="block font-display font-bold text-xs uppercase tracking-wider text-secondary mb-2"
+                        >
+                            Advertencia contra fallas (opcional)
+                        </label>
+                        <textarea
+                            id="plan-notes"
+                            rows="3"
+                            placeholder="Ej. El que cancela a última hora invita la gaseosa."
+                            class="w-full bg-black/45 border border-white/15 focus:border-secondary rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none transition-colors resize-none"
+                        ></textarea>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="w-full sm:w-auto px-7 py-3.5 rounded-xl font-display font-extrabold text-base btn-cosmic cursor-pointer"
+                    >
+                        <span id="plan-submit-label">Copiar plan para WhatsApp</span>
+                    </button>
+                </form>
+            </section>
         </div>
-    </section>
+    </div>
 </Layout>
 
 <script>
@@ -223,21 +171,21 @@ import PageHeader from "../components/ui/PageHeader.astro";
         const notes = (document.getElementById("plan-notes") as HTMLTextAreaElement)?.value.trim();
 
         const msg = [
-            `🔥 *CONVOCATORIA OFICIAL — LOS TRALALERITOS* 🔥`,
-            `👤 Propone: ${author}`,
-            `📍 Plan: ${place}`,
-            `📅 Fecha: ${date}`,
-            notes ? `💬 Nota: ${notes}` : `💬 Nota: ¡Cero fallas esta vez!`,
+            `✦ *PLAN DE SALIDA — LOS TRALALERITOS* ✦`,
+            `Propone: ${author}`,
+            `Plan: ${place}`,
+            `Fecha: ${date}`,
+            notes ? `Nota: ${notes}` : `Nota: Prohibido hacerse la falla.`,
         ].join("\n");
 
         try {
             await navigator.clipboard.writeText(msg);
-            if (submitLabel) submitLabel.textContent = "¡Convocatoria copiada al portapapeles!";
+            if (submitLabel) submitLabel.textContent = "¡Copiado para mandar al grupo!";
             setTimeout(() => {
-                if (submitLabel) submitLabel.textContent = "Copiar convocatoria para el grupo";
-            }, 2600);
+                if (submitLabel) submitLabel.textContent = "Copiar plan para WhatsApp";
+            }, 2500);
         } catch {
-            if (submitLabel) submitLabel.textContent = "No se pudo copiar automáticamente";
+            if (submitLabel) submitLabel.textContent = "No se pudo copiar";
         }
     });
 </script>

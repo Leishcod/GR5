@@ -10,7 +10,7 @@ interface Props {
 
 const {
     title,
-    description = "Sitio web oficial de Los Tralaleritos — Aventuras, salidas y hermandad desde el 2023 en Perú.",
+    description = "Colección de Los Tralaleritos: 5 patas del colegio en Lima, sus salidas y su sorteo de Amigo Secreto.",
 } = Astro.props;
 ---
 
@@ -25,39 +25,31 @@ const {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
             rel="stylesheet"
         />
         <title>{title}</title>
     </head>
-    <body class="min-h-screen flex flex-col bg-background text-white font-sans antialiased">
-        <div class="bg-noise" aria-hidden="true"></div>
+    <body class="relative min-h-screen flex flex-col bg-background text-slate-100 font-sans antialiased">
+        <!-- Textura y luces aurora ambientales de toda la web -->
+        <div class="bg-cosmic-noise" aria-hidden="true"></div>
+        <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+            <div class="aurora-orb -top-36 left-[8%] w-[520px] h-[520px] bg-primary/22"></div>
+            <div class="aurora-orb aurora-orb-delayed top-[32%] -right-28 w-[460px] h-[460px] bg-orchid/15"></div>
+            <div class="aurora-orb -bottom-40 left-[25%] w-[500px] h-[500px] bg-cyan/10"></div>
+        </div>
+
+        <a
+            href="#contenido-principal"
+            class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-white focus:font-bold focus:rounded-xl"
+        >
+            Saltar al contenido
+        </a>
+
         <Navbar />
-        <main class="flex-grow relative z-10">
+        <main id="contenido-principal" class="relative z-10 flex-grow py-10 sm:py-14">
             <slot />
         </main>
         <Footer />
-
-        <!-- Scroll Reveal Observer -->
-        <script>
-            const initReveal = () => {
-                const observer = new IntersectionObserver(
-                    (entries) => {
-                        entries.forEach((entry) => {
-                            if (entry.isIntersecting) {
-                                entry.target.classList.add("visible");
-                            }
-                        });
-                    },
-                    { threshold: 0.08, rootMargin: "0px 0px -30px 0px" },
-                );
-
-                document
-                    .querySelectorAll(".reveal, .reveal-stagger")
-                    .forEach((el) => observer.observe(el));
-            };
-
-            initReveal();
-        </script>
     </body>
 </html>

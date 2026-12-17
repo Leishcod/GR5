@@ -1,188 +1,150 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import PageHeader from "../components/ui/PageHeader.astro";
-import Card from "../components/ui/Card.astro";
+import SalidaSheet from "../components/ui/SalidaSheet.astro";
 import { salidas } from "../data/tralaleritos";
 
-const years = ["Todas", ...Array.from(new Set(salidas.map((s) => s.year)))];
+const years = ["Todas", "2023", "2025", "2026"];
 ---
 
 <Layout
-    title="Salidas | Los Tralaleritos"
-    description="Archivo oficial de salidas, reencuentros y registro de fallas de Los Tralaleritos."
+    title="Salidas — Los Tralaleritos"
+    description="Páginas cronológicas del álbum luminoso de salidas de Los Tralaleritos desde diciembre del 2023."
 >
-    <PageHeader
-        badge="Bitácora Oficial"
-        title="Nuestras"
-        highlight="Salidas"
-        description="Instantes en los que nos relajamos, nos olvidamos del sufrimiento y dejamos constancia oficial de quiénes asistieron."
-    />
+    <div class="container-cosmic">
+        <header class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div class="max-w-2xl">
+                <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-white mb-3">
+                    Álbum de <span class="text-gradient">Salidas</span>
+                </h1>
+                <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+                    Nuestras juntas en orden cronológico desde diciembre del
+                    2023. Quien asistió brilla pegado en la hoja; quien arrugó
+                    deja su hueco neón con el sello de falla.
+                </p>
+            </div>
 
-    <section class="py-16 md:py-24 relative">
-        <div class="container-custom">
-            <!-- Year Filter Pills -->
-            <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12 reveal">
+            <!-- Filtro rápido por año -->
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar salidas por año">
                 {
-                    years.map((year, idx) => (
+                    years.map((y, idx) => (
                         <button
                             type="button"
-                            data-year-filter={year}
+                            data-year-btn={y}
                             class:list={[
-                                "px-5 py-2 rounded-full text-sm font-semibold border transition-all cursor-pointer",
+                                "px-4 py-2 rounded-full font-display font-bold text-xs sm:text-sm border transition-all cursor-pointer",
                                 idx === 0
-                                    ? "bg-primary text-white border-primary shadow-[0_0_20px_rgba(124,92,255,0.35)]"
-                                    : "bg-white/[0.04] text-slate-400 border-white/10 hover:text-white hover:bg-white/[0.08]",
+                                    ? "bg-primary text-white border-secondary/50 shadow-[0_0_20px_rgba(108,92,231,0.45)]"
+                                    : "bg-white/[0.04] text-slate-300 border-white/10 hover:text-white hover:bg-white/[0.09]",
                             ]}
                         >
-                            {year === "Todas" ? "Todas las salidas" : `Año ${year}`}
+                            {y === "Todas" ? "Todas" : y}
                         </button>
                     ))
                 }
             </div>
+        </header>
 
-            <!-- Cards Grid -->
-            <div
-                id="salidas-grid"
-                class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 reveal-stagger"
-            >
-                {
-                    salidas.map((salida) => (
-                        <div data-salida-year={salida.year} class="h-full">
-                            <Card
-                                title={salida.title}
-                                date={salida.date}
-                                description={salida.description}
-                                image={salida.image}
-                                tag={salida.tag}
-                                fallometro={salida.fallometro}
-                            />
-                        </div>
-                    ))
-                }
-            </div>
+        <div class="space-y-12">
+            {
+                salidas.map((salida) => (
+                    <div data-salida-item data-date={salida.date}>
+                        <SalidaSheet salida={salida} />
+                    </div>
+                ))
+            }
         </div>
-    </section>
+    </div>
 
-    <!-- Lightbox Modal -->
+    <!-- Visor modal luminoso para ampliar fotos -->
     <div
-        id="salida-lightbox"
-        class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md"
+        id="photo-lightbox"
+        class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-xl"
         role="dialog"
         aria-modal="true"
-        aria-labelledby="lightbox-title"
+        aria-labelledby="lb-title"
     >
-        <div class="relative w-full max-w-2xl bg-[#0e0e18] border border-white/15 rounded-2xl overflow-hidden shadow-2xl">
+        <div class="cosmic-card max-w-3xl w-full p-4 sm:p-6 relative">
             <button
-                id="lightbox-close"
+                id="lb-close"
                 type="button"
-                aria-label="Cerrar vista previa"
-                class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/70 text-white border border-white/15 flex items-center justify-center hover:bg-primary transition-colors cursor-pointer"
+                aria-label="Cerrar foto"
+                class="absolute top-4 right-4 z-20 px-3.5 py-1.5 rounded-xl bg-black/75 hover:bg-primary text-white font-display font-bold text-xs border border-white/20 cursor-pointer transition-colors"
             >
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-                </svg>
+                Cerrar ✕
             </button>
-
-            <div class="aspect-video bg-black overflow-hidden">
-                <img
-                    id="lightbox-img"
-                    src=""
-                    alt=""
-                    class="w-full h-full object-cover"
-                />
+            <img
+                id="lb-img"
+                src=""
+                alt=""
+                class="w-full max-h-[70vh] object-contain rounded-xl bg-black/60"
+            />
+            <div class="pt-4 px-1 flex flex-wrap items-baseline justify-between gap-2">
+                <h2 id="lb-title" class="font-display font-extrabold text-xl text-white"></h2>
+                <span id="lb-date" class="text-xs font-display font-bold text-secondary"></span>
             </div>
-
-            <div class="p-6 sm:p-8">
-                <div class="flex flex-wrap items-center gap-2.5 mb-3">
-                    <span
-                        id="lightbox-tag"
-                        class="px-3 py-1 rounded-full text-xs font-semibold bg-primary/20 text-primary-light border border-primary/30"
-                    >
-                    </span>
-                    <span
-                        id="lightbox-date"
-                        class="text-xs font-semibold uppercase tracking-wider text-slate-400"
-                    >
-                    </span>
-                    <span
-                        id="lightbox-fallometro"
-                        class="ml-auto text-xs px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10"
-                    >
-                    </span>
-                </div>
-                <h3 id="lightbox-title" class="text-2xl font-bold text-white mb-2"></h3>
-                <p id="lightbox-desc" class="text-slate-300 text-sm sm:text-base leading-relaxed"></p>
-            </div>
+            <p id="lb-desc" class="text-sm text-slate-300 mt-1 px-1"></p>
         </div>
     </div>
 </Layout>
 
 <script>
-    // Year filter logic
-    const filterBtns = document.querySelectorAll<HTMLButtonElement>("[data-year-filter]");
-    const items = document.querySelectorAll<HTMLElement>("[data-salida-year]");
+    // Filtro por año
+    const yearBtns = document.querySelectorAll<HTMLButtonElement>("[data-year-btn]");
+    const salidaItems = document.querySelectorAll<HTMLElement>("[data-salida-item]");
 
-    filterBtns.forEach((btn) => {
+    yearBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
-            const selected = btn.dataset.yearFilter || "Todas";
-
-            filterBtns.forEach((b) => {
+            const year = btn.dataset.yearBtn || "Todas";
+            yearBtns.forEach((b) => {
                 const active = b === btn;
                 b.className = active
-                    ? "px-5 py-2 rounded-full text-sm font-semibold border transition-all cursor-pointer bg-primary text-white border-primary shadow-[0_0_20px_rgba(124,92,255,0.35)]"
-                    : "px-5 py-2 rounded-full text-sm font-semibold border transition-all cursor-pointer bg-white/[0.04] text-slate-400 border-white/10 hover:text-white hover:bg-white/[0.08]";
+                    ? "px-4 py-2 rounded-full font-display font-bold text-xs sm:text-sm border transition-all cursor-pointer bg-primary text-white border-secondary/50 shadow-[0_0_20px_rgba(108,92,231,0.45)]"
+                    : "px-4 py-2 rounded-full font-display font-bold text-xs sm:text-sm border transition-all cursor-pointer bg-white/[0.04] text-slate-300 border-white/10 hover:text-white hover:bg-white/[0.09]";
             });
 
-            items.forEach((item) => {
-                const match = selected === "Todas" || item.dataset.salidaYear === selected;
-                item.classList.toggle("hidden", !match);
+            salidaItems.forEach((el) => {
+                const dateStr = el.dataset.date || "";
+                const show = year === "Todas" || dateStr.includes(year);
+                el.classList.toggle("hidden", !show);
             });
         });
     });
 
-    // Lightbox modal logic
-    const lightbox = document.getElementById("salida-lightbox");
-    const closeBtn = document.getElementById("lightbox-close");
-    const lbImg = document.getElementById("lightbox-img") as HTMLImageElement | null;
-    const lbTitle = document.getElementById("lightbox-title");
-    const lbDate = document.getElementById("lightbox-date");
-    const lbDesc = document.getElementById("lightbox-desc");
-    const lbTag = document.getElementById("lightbox-tag");
-    const lbFallo = document.getElementById("lightbox-fallometro");
+    // Lightbox de fotos
+    const lb = document.getElementById("photo-lightbox");
+    const lbClose = document.getElementById("lb-close");
+    const lbImg = document.getElementById("lb-img") as HTMLImageElement | null;
+    const lbTitle = document.getElementById("lb-title");
+    const lbDate = document.getElementById("lb-date");
+    const lbDesc = document.getElementById("lb-desc");
 
-    const closeLightbox = () => {
-        lightbox?.classList.add("hidden");
+    const closeLb = () => {
+        lb?.classList.add("hidden");
         document.body.style.overflow = "";
     };
 
-    document.querySelectorAll<HTMLElement>("[data-salida-card]").forEach((card) => {
-        card.addEventListener("click", () => {
-            if (!lightbox) return;
+    document.querySelectorAll<HTMLElement>("[data-lightbox-trigger]").forEach((fig) => {
+        fig.addEventListener("click", () => {
+            if (!lb) return;
             if (lbImg) {
-                lbImg.src = card.dataset.image || "";
-                lbImg.alt = card.dataset.title || "";
+                lbImg.src = fig.dataset.image || "";
+                lbImg.alt = fig.dataset.title || "";
             }
-            if (lbTitle) lbTitle.textContent = card.dataset.title || "";
-            if (lbDate) lbDate.textContent = card.dataset.date || "";
-            if (lbDesc) lbDesc.textContent = card.dataset.description || "";
-            if (lbTag) lbTag.textContent = card.dataset.tag || "Salida";
-            if (lbFallo) {
-                const fallo = card.dataset.fallometro || "";
-                lbFallo.textContent = fallo;
-                lbFallo.classList.toggle("hidden", !fallo);
-            }
-            lightbox.classList.remove("hidden");
+            if (lbTitle) lbTitle.textContent = fig.dataset.title || "";
+            if (lbDate) lbDate.textContent = fig.dataset.date || "";
+            if (lbDesc) lbDesc.textContent = fig.dataset.desc || "";
+            lb.classList.remove("hidden");
             document.body.style.overflow = "hidden";
         });
     });
 
-    closeBtn?.addEventListener("click", closeLightbox);
-    lightbox?.addEventListener("click", (e) => {
-        if (e.target === lightbox) closeLightbox();
+    lbClose?.addEventListener("click", closeLb);
+    lb?.addEventListener("click", (e) => {
+        if (e.target === lb) closeLb();
     });
     document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && lightbox && !lightbox.classList.contains("hidden")) {
-            closeLightbox();
+        if (e.key === "Escape" && lb && !lb.classList.contains("hidden")) {
+            closeLb();
         }
     });
 </script>

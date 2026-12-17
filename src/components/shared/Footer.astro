@@ -2,161 +2,69 @@
 import { navLinks } from "../../data/tralaleritos";
 ---
 
-<footer class="relative z-10 bg-[#050509] border-t border-white/[0.08] pt-16 pb-10 overflow-hidden">
-    <!-- Subtle top glow -->
+<footer class="relative z-10 bg-[#05050b]/90 border-t border-white/10 mt-16 overflow-hidden">
     <div
-        class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-40 bg-primary/10 rounded-full blur-[100px]"
+        class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-36 bg-primary/18 rounded-full blur-[100px]"
+        aria-hidden="true"
     >
     </div>
 
-    <div class="container-custom relative z-10">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 mb-12">
-            <!-- Brand Column -->
-            <div class="md:col-span-5">
-                <a
-                    href="/"
-                    class="inline-flex items-center gap-3 mb-4 group"
-                >
+    <div class="container-cosmic relative z-10 py-12">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-8 border-b border-white/[0.08]">
+            <div>
+                <a href="/" class="inline-flex items-center gap-2.5 mb-2.5">
                     <img
                         src="/GrupoIcon.png"
                         alt="Los Tralaleritos"
-                        class="w-9 h-9 rounded-lg object-cover border border-white/15"
+                        class="w-8 h-8 rounded-lg object-cover border border-secondary/30"
                     />
-                    <span class="text-2xl font-bold tracking-tight text-white">
+                    <span class="font-display text-2xl font-extrabold text-white">
                         Los <span class="text-gradient">Tralaleritos</span>
                     </span>
                 </a>
-                <p class="text-slate-400 text-sm leading-relaxed max-w-sm mb-5">
-                    Impulsando el hueveo sano, las salidas memorables y la
-                    hermandad para la comunidad desde el 2023.
+                <p class="text-sm text-slate-400 max-w-sm">
+                    Impulsando el hueveo sano entre patas desde el 2023. Lima, Perú.
                 </p>
-                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] text-xs text-slate-400">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    Lima, Perú • Activos desde 2023
-                </div>
             </div>
 
-            <!-- Pestañas / Navegación -->
-            <div class="md:col-span-4">
-                <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-300 mb-4">
-                    Pestañas
-                </h3>
-                <ul class="space-y-2.5 text-sm text-slate-400">
+            <nav aria-label="Páginas">
+                <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
                     {
                         navLinks.map((link) => (
                             <li>
                                 <a
                                     href={link.href}
-                                    class="hover:text-primary-light transition-colors inline-flex items-center gap-2"
+                                    class="text-slate-300 hover:text-secondary transition-colors"
                                 >
-                                    <span class="w-1 h-1 rounded-full bg-primary/60" />
                                     {link.label}
                                 </a>
                             </li>
                         ))
                     }
                 </ul>
-            </div>
-
-            <!-- Redes Sociales -->
-            <div class="md:col-span-3">
-                <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-300 mb-4">
-                    Comunidad & Social
-                </h3>
-                <ul class="space-y-2.5 text-sm text-slate-400">
-                    <li>
-                        <a
-                            href="https://www.instagram.com/grupitode5_priv/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="hover:text-primary-light transition-colors inline-flex items-center gap-2"
-                        >
-                            Instagram del Grupo
-                            <svg class="w-3.5 h-3.5 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
-                        </a>
-                    </li>
-                    <li>
-                        <button
-                            type="button"
-                            data-fb-toast
-                            class="hover:text-primary-light transition-colors cursor-pointer text-left"
-                        >
-                            Facebook Oficial
-                        </button>
-                    </li>
-                    <li>
-                        <a
-                            href="https://www.instagram.com/leonl_chz/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="hover:text-primary-light transition-colors inline-flex items-center gap-2"
-                        >
-                            IG Developer (@leonl_chz)
-                            <svg class="w-3.5 h-3.5 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
-                        </a>
-                    </li>
-                </ul>
-            </div>
+            </nav>
         </div>
 
-        <div
-            class="border-t border-white/[0.07] pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500"
-        >
+        <div class="pt-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-xs text-slate-400">
             <p>
-                &copy; {new Date().getFullYear()} Los Tralaleritos. Todos los derechos reservados.
-            </p>
-            <p>
-                Desarrollado por <a
+                Los Tralaleritos ({new Date().getFullYear()}) — Hecho por{" "}
+                <a
                     href="https://www.instagram.com/leonl_chz/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="text-slate-300 hover:text-primary-light transition-colors font-medium"
-                    >Leonel Cruzado</a
+                    class="text-secondary hover:text-white font-semibold transition-colors"
                 >
+                    Leonel Cruzado
+                </a>
             </p>
-        </div>
-    </div>
-
-    <!-- Custom Toast Notification for Facebook Easter Egg -->
-    <div
-        id="fb-toast"
-        role="status"
-        aria-live="polite"
-        class="pointer-events-none fixed bottom-6 right-6 z-50 max-w-sm translate-y-4 opacity-0 transition-all duration-300"
-    >
-        <div class="glass-card px-5 py-4 shadow-2xl border-primary/40 flex items-start gap-3 bg-[#121120]/95">
-            <span class="w-8 h-8 rounded-lg bg-primary/20 border border-primary/30 text-primary-light flex items-center justify-center shrink-0 text-sm font-bold">
-                !
-            </span>
-            <div>
-                <p class="text-sm font-semibold text-white">Sin Facebook por ahora</p>
-                <p class="text-xs text-slate-300 mt-0.5">
-                    ¡Hola! Por el momento no contamos con página de Facebook pipipi.
-                </p>
-            </div>
+            <a
+                href="https://www.instagram.com/grupitode5_priv/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-slate-300 hover:text-secondary font-semibold transition-colors"
+            >
+                Instagram: @grupitode5_priv
+            </a>
         </div>
     </div>
 </footer>
-
-<script>
-    const toast = document.getElementById("fb-toast");
-    let toastTimer: ReturnType<typeof setTimeout> | undefined;
-
-    document.querySelectorAll("[data-fb-toast]").forEach((btn) => {
-        btn.addEventListener("click", (e) => {
-            e.preventDefault();
-            if (!toast) return;
-            toast.classList.remove("translate-y-4", "opacity-0");
-            toast.classList.add("translate-y-0", "opacity-100");
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.add("translate-y-4", "opacity-0");
-                toast.classList.remove("translate-y-0", "opacity-100");
-            }, 3400);
-        });
-    });
-</script>
