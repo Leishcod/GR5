@@ -34,13 +34,13 @@ const fallaCount = members.length - presentCount;
         </span>
     </div>
 
-    <!-- Cuerpo: Foto grande en marco holográfico (o hueco cósmico de falla) + historia -->
-    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center mb-8">
-        <div class="lg:col-span-7">
+    <!-- Cuerpo: Foto en marco holográfico (o hueco cósmico de falla) + historia -->
+    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center mb-8">
+        <div class="lg:col-span-5">
             {salida.image ? (
                 <figure
                     class:list={[
-                        "holo-photo-frame group cursor-pointer",
+                        "holo-photo-frame group cursor-pointer max-w-md mx-auto lg:mx-0",
                         salida.tiltClass,
                     ]}
                     data-lightbox-trigger
@@ -54,7 +54,7 @@ const fallaCount = members.length - presentCount;
                             src={salida.image}
                             alt={`${salida.title} (${salida.date})`}
                             decoding="async"
-                            class="w-full aspect-[4/3] object-cover rounded-2xl transition-transform duration-700 group-hover:scale-[1.03]"
+                            class="w-full aspect-[16/10] max-h-[260px] object-cover rounded-2xl transition-transform duration-700 group-hover:scale-[1.03]"
                         />
                         <span class="absolute bottom-3 right-3 px-3 py-1 rounded-lg bg-black/70 backdrop-blur-md border border-white/15 text-xs font-display font-semibold text-white opacity-0 group-hover:opacity-100 transition-opacity">
                             Ampliar foto
@@ -63,7 +63,7 @@ const fallaCount = members.length - presentCount;
                 </figure>
             ) : (
                 <div
-                    class="cosmic-empty-slot aspect-[4/3] w-full flex flex-col items-center justify-center p-6 text-center"
+                    class="cosmic-empty-slot aspect-[16/10] max-h-[260px] max-w-md mx-auto lg:mx-0 w-full flex flex-col items-center justify-center p-6 text-center"
                     role="img"
                     aria-label={
                         salida.emptyPhotoCaption || "Hueco vacío del álbum"
@@ -82,7 +82,7 @@ const fallaCount = members.length - presentCount;
             )}
         </div>
 
-        <div class="lg:col-span-5 space-y-5">
+        <div class="lg:col-span-7 space-y-5">
             <p class="text-base sm:text-lg text-slate-200/95 leading-relaxed">
                 {salida.description}
             </p>

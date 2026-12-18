@@ -37,9 +37,6 @@ const ultimaSalida = salidas[salidas.length - 1];
                         <Button href="/nosotros" variant="primary">
                             Ver las {members.length} Cartas
                         </Button>
-                        <Button href="/amigo-secreto" variant="glass">
-                            Sobres de Amigo Secreto
-                        </Button>
                     </div>
 
                     <!-- Tira de fichas coleccionables #01 - #07 -->
@@ -52,20 +49,20 @@ const ultimaSalida = salidas[salidas.length - 1];
                                 <span class="text-secondary">
                                     #{String(m.number).padStart(2, "0")}
                                 </span>
-                                <span>{m.apodo}</span>
+                                <span>{m.shortName}</span>
                             </a>
                         ))}
                     </div>
                 </div>
 
-                <!-- Columna derecha: Foto grupal grande en marco holográfico -->
+                <!-- Columna derecha: Foto grupal en marco holográfico -->
                 <div class="lg:col-span-6">
-                    <figure class="holo-photo-frame tilt-subtle">
+                    <figure class="holo-photo-frame tilt-subtle max-w-md mx-auto">
                         <div class="holo-photo-inner relative overflow-hidden group">
                             <img
                                 src="/laura.jpeg"
                                 alt="Los Tralaleritos saltando en camas elásticas"
-                                class="w-full aspect-[4/3.6] object-cover rounded-2xl transition-transform duration-700 group-hover:scale-[1.03]"
+                                class="w-full aspect-[4/3.2] max-h-[340px] object-cover rounded-2xl transition-transform duration-700 group-hover:scale-[1.03]"
                             />
                             <div
                                 class="absolute inset-0 bg-linear-to-t from-[#07070e]/85 via-transparent to-transparent"
@@ -76,7 +73,7 @@ const ultimaSalida = salidas[salidas.length - 1];
                                     La gentita en acción
                                 </span>
                                 <span class="text-xs font-semibold text-secondary">
-                                    Lima, Perú — Desde 2023
+                                    Lima, Perú — Julio 2023
                                 </span>
                             </figcaption>
                         </div>
@@ -93,8 +90,7 @@ const ultimaSalida = salidas[salidas.length - 1];
                         id="titulo-ultima-salida"
                         class="font-display font-extrabold text-3xl sm:text-4xl text-white"
                     >
-                        Última salida{" "}
-                        <span class="text-gradient">en el álbum</span>
+                        Última salida en el álbum
                     </h2>
                     <p class="text-sm sm:text-base text-slate-400 mt-1">
                         Así quedó registrada la hoja más reciente del grupo.
@@ -125,8 +121,7 @@ const ultimaSalida = salidas[salidas.length - 1];
                     Los {members.length} Integrantes
                 </h3>
                 <p class="text-sm text-slate-400 leading-relaxed">
-                    Voltea cada carta holográfica para ver su apodo, rol y frase
-                    típica.
+                    Voltea cada carta holográfica para ver su rol y dato.
                 </p>
             </a>
 

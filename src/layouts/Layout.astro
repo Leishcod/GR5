@@ -31,13 +31,19 @@ const {
         <title>{title}</title>
     </head>
     <body class="relative min-h-screen flex flex-col bg-background text-slate-100 font-sans antialiased">
-        <!-- Textura y luces aurora ambientales de toda la web -->
+        <!-- Textura, luces aurora multicolor y spotlight interactivo -->
         <div class="bg-cosmic-noise" aria-hidden="true"></div>
         <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
-            <div class="aurora-orb -top-36 left-[8%] w-[520px] h-[520px] bg-primary/22"></div>
-            <div class="aurora-orb aurora-orb-delayed top-[32%] -right-28 w-[460px] h-[460px] bg-orchid/15"></div>
-            <div class="aurora-orb -bottom-40 left-[25%] w-[500px] h-[500px] bg-cyan/10"></div>
+            <div class="aurora-orb -top-36 left-[8%] w-[560px] h-[560px] bg-primary/28"></div>
+            <div class="aurora-orb aurora-orb-delayed top-[28%] -right-28 w-[500px] h-[500px] bg-orchid/22"></div>
+            <div class="aurora-orb -bottom-40 left-[22%] w-[540px] h-[540px] bg-cyan/16"></div>
+            <div class="aurora-orb aurora-orb-delayed top-[55%] left-[5%] w-[360px] h-[360px] bg-pink-500/14"></div>
         </div>
+        <div
+            id="cursor-spotlight"
+            class="pointer-events-none fixed inset-0 z-0 opacity-0 transition-opacity duration-500 hidden md:block"
+            aria-hidden="true"
+        ></div>
 
         <a
             href="#contenido-principal"
@@ -47,9 +53,24 @@ const {
         </a>
 
         <Navbar />
-        <main id="contenido-principal" class="relative z-10 flex-grow py-10 sm:py-14">
+        <main id="contenido-principal" class="relative flex-grow py-10 sm:py-14">
             <slot />
         </main>
         <Footer />
+
+        <script>
+            const spotlight = document.getElementById("cursor-spotlight");
+            const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (spotlight && !prefersReduced) {
+                window.addEventListener(
+                    "mousemove",
+                    (e) => {
+                        spotlight.style.opacity = "1";
+                        spotlight.style.background = `radial-gradient(520px circle at ${e.clientX}px ${e.clientY}px, rgba(162, 155, 254, 0.12), rgba(56, 189, 248, 0.06) 40%, transparent 70%)`;
+                    },
+                    { passive: true },
+                );
+            }
+        </script>
     </body>
 </html>

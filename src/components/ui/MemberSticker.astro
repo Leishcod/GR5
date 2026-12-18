@@ -55,7 +55,7 @@ const aura = auraByNumber[member.number] ?? auraByNumber[1];
         data-sticker-flip
         data-flipped="false"
         aria-pressed="false"
-        aria-label={`Carta número ${member.number}: ${member.name}, apodo ${member.apodo}. Toca o presiona Enter para girar y ver sus datos.`}
+        aria-label={`Carta número ${member.number}: ${member.name}. Toca o presiona Enter para girar y ver sus datos.`}
         class="sticker-flip-scene w-full text-left cursor-pointer block rounded-[1.35rem]"
     >
         <div class="sticker-flip-card min-h-[410px] sm:min-h-[430px]">
@@ -87,9 +87,9 @@ const aura = auraByNumber[member.number] ?? auraByNumber[1];
                             #{numFormatted}
                         </span>
 
-                        <!-- Apodo arriba derecha -->
+                        <!-- Nombre arriba derecha -->
                         <span class="absolute top-3 right-3 z-10 px-3 py-1 rounded-lg bg-black/55 backdrop-blur-md text-secondary border border-white/15 font-display font-bold text-xs">
-                            «{member.apodo}»
+                            {member.shortName}
                         </span>
 
                         {
@@ -240,35 +240,26 @@ const aura = auraByNumber[member.number] ?? auraByNumber[1];
                                 </h3>
                             </div>
                             <span class="px-2.5 py-1 rounded-lg bg-black/45 text-secondary font-display font-bold text-xs border border-secondary/30">
-                                «{member.apodo}»
+                                {member.shortName}
                             </span>
                         </div>
 
                         <dl class="space-y-3 text-sm">
-                            <div class="rounded-xl bg-white/[0.03] border border-white/[0.08] p-3">
+                            <div class="rounded-xl bg-white/[0.03] border border-white/[0.08] p-3.5">
                                 <dt class="text-[11px] font-display font-bold uppercase tracking-wider text-secondary">
-                                    Rol en el grupo
+                                    ROL
                                 </dt>
-                                <dd class="font-semibold text-white mt-0.5">
+                                <dd class="font-semibold text-white mt-1">
                                     {member.role}
                                 </dd>
                             </div>
 
-                            <div class="rounded-xl bg-white/[0.03] border border-white/[0.08] p-3">
+                            <div class="rounded-xl bg-white/[0.03] border border-white/[0.08] p-3.5">
                                 <dt class="text-[11px] font-display font-bold uppercase tracking-wider text-cyan">
-                                    Dato de pata
+                                    DATO
                                 </dt>
-                                <dd class="text-slate-200 mt-0.5 leading-snug">
+                                <dd class="text-slate-200 mt-1 leading-snug">
                                     {member.dato}
-                                </dd>
-                            </div>
-
-                            <div class="rounded-xl bg-primary/10 border border-orchid/25 p-3">
-                                <dt class="text-[11px] font-display font-bold uppercase tracking-wider text-orchid">
-                                    Clásica suya
-                                </dt>
-                                <dd class="italic text-white mt-0.5">
-                                    "{member.frase}"
                                 </dd>
                             </div>
                         </dl>

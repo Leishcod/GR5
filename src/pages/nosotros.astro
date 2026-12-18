@@ -15,22 +15,22 @@ import { members } from "../data/tralaleritos";
             <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div class="lg:col-span-7 space-y-4">
                     <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-white leading-tight">
-                        Las {members.length} cartas de <span class="text-gradient">Los Tralaleritos</span>
+                        Las {members.length} cartas de{" "}
+                        <span class="text-gradient">Los Tralaleritos</span>
                     </h1>
                     <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
-                        Somos {members.length} amigos peruanos unidos desde las épocas del
-                        colegio en 2023. Toca cualquier carta (o presiona Enter)
-                        para darle vuelta en 3D y ver su ficha completa.
+                        Somos {members.length} retrasados unidos y nos conocemos
+                        desde inicial.
                     </p>
                 </div>
 
                 <div class="lg:col-span-5">
-                    <figure class="holo-photo-frame tilt-right-sm max-w-sm mx-auto">
+                    <figure class="holo-photo-frame tilt-right-sm max-w-xs mx-auto">
                         <div class="holo-photo-inner">
                             <img
                                 src="/chau.jpeg"
                                 alt="Los Tralaleritos en su época escolar en 2023"
-                                class="w-full aspect-[4/3.2] object-cover rounded-2xl"
+                                class="w-full aspect-[4/3] max-h-[240px] object-cover rounded-2xl"
                             />
                         </div>
                     </figure>
@@ -41,7 +41,9 @@ import { members } from "../data/tralaleritos";
         <!-- Colección de 7 cartas holográficas -->
         <section aria-label={`Cartas numeradas del 1 al ${members.length}`}>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                {members.map((member) => <MemberSticker member={member} />)}
+                {members.map((member) => (
+                    <MemberSticker member={member} />
+                ))}
             </div>
         </section>
     </div>
