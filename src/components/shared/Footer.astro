@@ -6,8 +6,7 @@ import { navLinks } from "../../data/tralaleritos";
     <div
         class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-36 bg-primary/18 rounded-full blur-[100px]"
         aria-hidden="true"
-    >
-    </div>
+    ></div>
 
     <div class="container-cosmic relative z-10 py-12">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-8 border-b border-white/[0.08]">
@@ -23,24 +22,22 @@ import { navLinks } from "../../data/tralaleritos";
                     </span>
                 </a>
                 <p class="text-sm text-slate-400 max-w-sm">
-                    Impulsando el hueveo sano entre patas desde el 2023. Lima, Perú.
+                    Existentes desde marzo de 2023.
                 </p>
             </div>
 
             <nav aria-label="Páginas">
                 <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
-                    {
-                        navLinks.map((link) => (
-                            <li>
-                                <a
-                                    href={link.href}
-                                    class="text-slate-300 hover:text-secondary transition-colors"
-                                >
-                                    {link.label}
-                                </a>
-                            </li>
-                        ))
-                    }
+                    {navLinks.map((link) => (
+                        <li>
+                            <a
+                                href={link.href}
+                                class="text-slate-300 hover:text-secondary transition-colors"
+                            >
+                                {link.label}
+                            </a>
+                        </li>
+                    ))}
                 </ul>
             </nav>
         </div>
@@ -58,12 +55,12 @@ import { navLinks } from "../../data/tralaleritos";
                 </a>
             </p>
             <a
-                href="https://www.instagram.com/grupitode5_priv/"
+                href="https://www.instagram.com/grupitode6_priv"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="text-slate-300 hover:text-secondary font-semibold transition-colors"
             >
-                Instagram: @grupitode5_priv
+                Instagram: @grupitode6_priv
             </a>
         </div>
     </div>

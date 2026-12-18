@@ -34,6 +34,16 @@ const auraByNumber: Record<number, { bg: string; ring: string; accent: string }>
         ring: "#c4b5fd",
         accent: "#c084fc",
     },
+    6: {
+        bg: "from-[#ec4899]/40 via-[#701a75]/35 to-[#090814]",
+        ring: "#f472b6",
+        accent: "#c084fc",
+    },
+    7: {
+        bg: "from-[#2dd4bf]/35 via-[#312e81]/40 to-[#090814]",
+        ring: "#5eead4",
+        accent: "#a29bfe",
+    },
 };
 
 const aura = auraByNumber[member.number] ?? auraByNumber[1];
@@ -157,7 +167,11 @@ const aura = auraByNumber[member.number] ?? auraByNumber[1];
                                     />
 
                                     <!-- Cabello estilizado distinto -->
-                                    {member.number % 2 === 1 ? (
+                                    {member.number === 6 ? (
+                                        <g fill={aura.ring} fill-opacity="0.88">
+                                            <path d="M68 86 C65 38, 155 38, 152 86 L156 138 C144 134, 140 120, 142 96 C132 66, 88 66, 78 96 C80 120, 76 134, 64 138 Z" />
+                                        </g>
+                                    ) : member.number % 2 === 1 ? (
                                         <path
                                             d="M71 80 C69 43, 151 43, 149 80 C135 64, 86 64, 71 80 Z"
                                             fill={aura.ring}

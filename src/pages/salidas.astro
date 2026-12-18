@@ -8,7 +8,7 @@ const years = ["Todas", "2023", "2025", "2026"];
 
 <Layout
     title="Salidas — Los Tralaleritos"
-    description="Páginas cronológicas del álbum luminoso de salidas de Los Tralaleritos desde diciembre del 2023."
+    description="Saliendo con estos energúmenos desde 2023 (ya como grupito REconsolidado chat)."
 >
     <div class="container-cosmic">
         <header class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -24,34 +24,34 @@ const years = ["Todas", "2023", "2025", "2026"];
             </div>
 
             <!-- Filtro rápido por año -->
-            <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar salidas por año">
-                {
-                    years.map((y, idx) => (
-                        <button
-                            type="button"
-                            data-year-btn={y}
-                            class:list={[
-                                "px-4 py-2 rounded-full font-display font-bold text-xs sm:text-sm border transition-all cursor-pointer",
-                                idx === 0
-                                    ? "bg-primary text-white border-secondary/50 shadow-[0_0_20px_rgba(108,92,231,0.45)]"
-                                    : "bg-white/[0.04] text-slate-300 border-white/10 hover:text-white hover:bg-white/[0.09]",
-                            ]}
-                        >
-                            {y === "Todas" ? "Todas" : y}
-                        </button>
-                    ))
-                }
+            <div
+                class="flex flex-wrap gap-2"
+                role="group"
+                aria-label="Filtrar salidas por año"
+            >
+                {years.map((y, idx) => (
+                    <button
+                        type="button"
+                        data-year-btn={y}
+                        class:list={[
+                            "px-4 py-2 rounded-full font-display font-bold text-xs sm:text-sm border transition-all cursor-pointer",
+                            idx === 0
+                                ? "bg-primary text-white border-secondary/50 shadow-[0_0_20px_rgba(108,92,231,0.45)]"
+                                : "bg-white/[0.04] text-slate-300 border-white/10 hover:text-white hover:bg-white/[0.09]",
+                        ]}
+                    >
+                        {y === "Todas" ? "Todas" : y}
+                    </button>
+                ))}
             </div>
         </header>
 
         <div class="space-y-12">
-            {
-                salidas.map((salida) => (
-                    <div data-salida-item data-date={salida.date}>
-                        <SalidaSheet salida={salida} />
-                    </div>
-                ))
-            }
+            {salidas.map((salida) => (
+                <div data-salida-item data-date={salida.date}>
+                    <SalidaSheet salida={salida} />
+                </div>
+            ))}
         </div>
     </div>
 
@@ -79,8 +79,14 @@ const years = ["Todas", "2023", "2025", "2026"];
                 class="w-full max-h-[70vh] object-contain rounded-xl bg-black/60"
             />
             <div class="pt-4 px-1 flex flex-wrap items-baseline justify-between gap-2">
-                <h2 id="lb-title" class="font-display font-extrabold text-xl text-white"></h2>
-                <span id="lb-date" class="text-xs font-display font-bold text-secondary"></span>
+                <h2
+                    id="lb-title"
+                    class="font-display font-extrabold text-xl text-white"
+                ></h2>
+                <span
+                    id="lb-date"
+                    class="text-xs font-display font-bold text-secondary"
+                ></span>
             </div>
             <p id="lb-desc" class="text-sm text-slate-300 mt-1 px-1"></p>
         </div>
@@ -89,8 +95,10 @@ const years = ["Todas", "2023", "2025", "2026"];
 
 <script>
     // Filtro por año
-    const yearBtns = document.querySelectorAll<HTMLButtonElement>("[data-year-btn]");
-    const salidaItems = document.querySelectorAll<HTMLElement>("[data-salida-item]");
+    const yearBtns =
+        document.querySelectorAll<HTMLButtonElement>("[data-year-btn]");
+    const salidaItems =
+        document.querySelectorAll<HTMLElement>("[data-salida-item]");
 
     yearBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -123,20 +131,22 @@ const years = ["Todas", "2023", "2025", "2026"];
         document.body.style.overflow = "";
     };
 
-    document.querySelectorAll<HTMLElement>("[data-lightbox-trigger]").forEach((fig) => {
-        fig.addEventListener("click", () => {
-            if (!lb) return;
-            if (lbImg) {
-                lbImg.src = fig.dataset.image || "";
-                lbImg.alt = fig.dataset.title || "";
-            }
-            if (lbTitle) lbTitle.textContent = fig.dataset.title || "";
-            if (lbDate) lbDate.textContent = fig.dataset.date || "";
-            if (lbDesc) lbDesc.textContent = fig.dataset.desc || "";
-            lb.classList.remove("hidden");
-            document.body.style.overflow = "hidden";
+    document
+        .querySelectorAll<HTMLElement>("[data-lightbox-trigger]")
+        .forEach((fig) => {
+            fig.addEventListener("click", () => {
+                if (!lb) return;
+                if (lbImg) {
+                    lbImg.src = fig.dataset.image || "";
+                    lbImg.alt = fig.dataset.title || "";
+                }
+                if (lbTitle) lbTitle.textContent = fig.dataset.title || "";
+                if (lbDate) lbDate.textContent = fig.dataset.date || "";
+                if (lbDesc) lbDesc.textContent = fig.dataset.desc || "";
+                lb.classList.remove("hidden");
+                document.body.style.overflow = "hidden";
+            });
         });
-    });
 
     lbClose?.addEventListener("click", closeLb);
     lb?.addEventListener("click", (e) => {

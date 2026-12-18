@@ -6,7 +6,7 @@ import { members } from "../data/tralaleritos";
 
 <Layout
     title="Nosotros — Los Tralaleritos"
-    description="Las 5 cartas holográficas numeradas de Los Tralaleritos: Leonel, Oscar, Ricardo, Danghelo y Franco."
+    description="Las 7 cartas holográficas numeradas de Los Tralaleritos: Leonel, Oscar, Ricardo, Danghelo, Franco, Luciana y Eduardo."
 >
     <div class="container-cosmic space-y-14">
         <!-- Encabezado luminoso + foto del origen colegial -->
@@ -15,10 +15,10 @@ import { members } from "../data/tralaleritos";
             <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div class="lg:col-span-7 space-y-4">
                     <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-white leading-tight">
-                        Las 5 cartas de <span class="text-gradient">Los Tralaleritos</span>
+                        Las {members.length} cartas de <span class="text-gradient">Los Tralaleritos</span>
                     </h1>
                     <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
-                        Somos 5 amigos peruanos unidos desde las épocas del
+                        Somos {members.length} amigos peruanos unidos desde las épocas del
                         colegio en 2023. Toca cualquier carta (o presiona Enter)
                         para darle vuelta en 3D y ver su ficha completa.
                     </p>
@@ -38,8 +38,8 @@ import { members } from "../data/tralaleritos";
             </div>
         </section>
 
-        <!-- Colección de 5 cartas holográficas -->
-        <section aria-label="Cartas numeradas del 1 al 5">
+        <!-- Colección de 7 cartas holográficas -->
+        <section aria-label={`Cartas numeradas del 1 al ${members.length}`}>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                 {members.map((member) => <MemberSticker member={member} />)}
             </div>

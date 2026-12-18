@@ -20,7 +20,7 @@ export interface Salida {
     /** Ruta en /public o null cuando nadie salió y queda el hueco vacío en el álbum */
     image: string | null;
     emptyPhotoCaption?: string;
-    /** Números de lámina (1 al 5) de quienes sí asistieron; el resto aparece como hueco FALLA */
+    /** Números de lámina (1 al 7) de quienes sí asistieron; el resto aparece como hueco FALLA */
     attendees: number[];
     tiltClass: string;
 }
@@ -77,6 +77,26 @@ export const members: Member[] = [
         frase: "Avísenme con tiempo pe.",
         tiltClass: "tilt-left-sm",
     },
+    {
+        number: 6,
+        name: "Luciana Villar",
+        shortName: "Luciana",
+        apodo: "Lu",
+        role: "La buena vibra del grupo",
+        dato: "Siempre le pone energía a las juntas y organiza para que nadie se pierda.",
+        frase: "Ya confirmen de una vez.",
+        tiltClass: "tilt-right-sm",
+    },
+    {
+        number: 7,
+        name: "Eduardo Quispe",
+        shortName: "Eduardo",
+        apodo: "Edu",
+        role: "El alma del hueveo",
+        dato: "Convierte cualquier salida tranquila en una anécdota que se recuerda meses.",
+        frase: "Ahorita caigo, espérenme.",
+        tiltClass: "tilt-left-md",
+    },
 ];
 
 // Orden estrictamente cronológico (páginas del álbum)
@@ -89,7 +109,7 @@ export const salidas: Salida[] = [
         description:
             "El grupito despidiéndose del colegio con el buzo puesto. Uno no salió en el encuadre porque siempre será falla.",
         image: "/chau.jpeg",
-        attendees: [1, 2, 3, 5],
+        attendees: [1, 2, 3, 5, 6, 7],
         tiltClass: "tilt-left-sm",
     },
     {
@@ -100,7 +120,7 @@ export const salidas: Salida[] = [
         description:
             "Reencuentro a fin de año con mesa llena, vasos de colores y toda la gentita reunida.",
         image: "/dec.jpeg",
-        attendees: [1, 2, 3, 4, 5],
+        attendees: [1, 2, 3, 4, 5, 6, 7],
         tiltClass: "tilt-right-sm",
     },
     {
@@ -120,9 +140,9 @@ export const salidas: Salida[] = [
         title: "Salida de San Valentín",
         date: "Febrero del 2026",
         description:
-            "Ni siquiera salimos, fuimos tremendas fallas. Queda el hueco en el álbum para que no se olvide.",
+            "Son terriblemente lamentables",
         image: null,
-        emptyPhotoCaption: "Hueco sin foto: nadie salió ese día",
+        emptyPhotoCaption: "NADA",
         attendees: [],
         tiltClass: "tilt-right-sm",
     },
