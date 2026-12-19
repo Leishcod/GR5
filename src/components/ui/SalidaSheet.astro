@@ -70,14 +70,16 @@ const fallaCount = members.length - presentCount;
                     }
                 >
                     <span class="neon-stamp-falla text-base sm:text-lg mb-3.5">
-                        FALLA GENERAL
+                        {presentCount === 0 ? "FALLA GENERAL" : "FOTO PENDIENTE"}
                     </span>
                     <p class="font-display font-extrabold text-xl text-white">
                         {salida.emptyPhotoCaption || "Espacio sin foto"}
                     </p>
-                    <p class="text-sm text-slate-400 mt-1.5 max-w-xs">
-                        Nadie llegó. Full lacras.
-                    </p>
+                    {presentCount === 0 && (
+                        <p class="text-sm text-slate-400 mt-1.5 max-w-xs">
+                            Nadie llegó. Full lacras.
+                        </p>
+                    )}
                 </div>
             )}
         </div>

@@ -75,6 +75,7 @@ export const members: Member[] = [
         role: "Arquigympussyrat",
         dato: "Closet Lesbian with scissors",
         tiltClass: "tilt-right-sm",
+        photo: "/presentation/Villar.png",
     },
     {
         number: 7,
@@ -132,6 +133,17 @@ export const salidas: Salida[] = [
         emptyPhotoCaption: "NADA",
         attendees: [],
         tiltClass: "tilt-right-sm",
+    },
+    {
+        id: "salida-05",
+        pageNumber: 5,
+        title: "Cumple de Leish",
+        date: "Noviembre del 2026",
+        description: "Llegaron las antifallas",
+        image: "/CumpleL.png", // Reemplaza null por "/nombre-de-tu-foto.jpg" cuando la subas a public/
+        emptyPhotoCaption: "[completar foto]",
+        attendees: [1, 2, 3, 4, 5, 6, 7],
+        tiltClass: "tilt-left-sm",
     },
 ];
 
