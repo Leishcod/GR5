@@ -64,6 +64,7 @@ export const members: Member[] = [
         role: "Rey demonio de Rocket",
         dato: "Noviembre 2025, calaverita los que saben",
         tiltClass: "tilt-left-sm",
+        photo: "/presentation/Franco.png",
     },
     {
         number: 6,
