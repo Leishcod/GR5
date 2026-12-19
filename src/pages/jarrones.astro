@@ -1,0 +1,44 @@
+---
+import Layout from "../layouts/Layout.astro";
+import JarronesGame from "../components/sections/JarronesGame.astro";
+---
+
+<Layout
+    title="Jarrones — Los Tralaleritos"
+    description="Rompe los jarrones misteriosos: te puede tocar musiquita o gemidos."
+>
+    <div class="container-cosmic">
+        <div class="mb-6">
+            <a
+                href="/juegos"
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-primary/20 border border-white/12 hover:border-secondary/45 text-xs sm:text-sm font-display font-semibold text-slate-300 hover:text-white transition-all"
+            >
+                <svg
+                    class="w-4 h-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <path d="M15 18l-6-6 6-6" />
+                </svg>
+                <span>Volver a Juegos</span>
+            </a>
+        </div>
+
+        <header class="mb-9 max-w-2xl">
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-white mb-3">
+                Rompe <span class="text-gradient">Jarrones</span>
+            </h1>
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+                Jarrones con musiquita o gemidos. Toca uno y reza que no te
+                toque.
+            </p>
+        </header>
+
+        <JarronesGame />
+    </div>
+</Layout>

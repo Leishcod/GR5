@@ -34,7 +34,10 @@ const currentPath =
                     navLinks.map((link) => {
                         const isActive =
                             currentPath === link.href ||
-                            (currentPath === "" && link.href === "/");
+                            (currentPath === "" && link.href === "/") ||
+                            (link.href === "/juegos" &&
+                                (currentPath === "/amigo-secreto" ||
+                                    currentPath === "/jarrones"));
                         return (
                             <li>
                                 <a
@@ -81,7 +84,10 @@ const currentPath =
                     navLinks.map((link) => {
                         const isActive =
                             currentPath === link.href ||
-                            (currentPath === "" && link.href === "/");
+                            (currentPath === "" && link.href === "/") ||
+                            (link.href === "/juegos" &&
+                                (currentPath === "/amigo-secreto" ||
+                                    currentPath === "/jarrones"));
                         return (
                             <li>
                                 <a

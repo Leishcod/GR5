@@ -35,6 +35,11 @@ const auraByNumber: Record<number, { bg: string; ring: string; accent: string }>
         accent: "#c084fc",
     },
     6: {
+        bg: "from-[#f43f5e]/40 via-[#581c87]/35 to-[#090814]",
+        ring: "#fb7185",
+        accent: "#f472b6",
+    },
+    7: {
         bg: "from-[#2dd4bf]/35 via-[#312e81]/40 to-[#090814]",
         ring: "#5eead4",
         accent: "#a29bfe",
@@ -83,7 +88,7 @@ const aura = auraByNumber[member.number] ?? auraByNumber[1];
                         </span>
 
                         <!-- Nombre arriba derecha -->
-                        <span class="absolute top-3 right-3 z-10 px-3 py-1 rounded-lg bg-black/55 backdrop-blur-md text-secondary border border-white/15 font-display font-bold text-xs">
+                        <span class="absolute top-3 right-3 z-10 px-3 py-1 rounded-lg bg-black/55 backdrop-blur-md text-secondary border border-white/15 font-display font-extrabold text-sm">
                             {member.shortName}
                         </span>
 
@@ -162,7 +167,13 @@ const aura = auraByNumber[member.number] ?? auraByNumber[1];
                                     />
 
                                     <!-- Cabello estilizado distinto -->
-                                    {member.number % 2 === 1 ? (
+                                    {member.number === 6 ? (
+                                        <path
+                                            d="M66 86 C66 40, 154 40, 154 86 L160 132 L144 126 L142 82 C130 66, 90 66, 78 82 L76 126 L60 132 Z"
+                                            fill={aura.ring}
+                                            fill-opacity="0.88"
+                                        />
+                                    ) : member.number % 2 === 1 ? (
                                         <path
                                             d="M71 80 C69 43, 151 43, 149 80 C135 64, 86 64, 71 80 Z"
                                             fill={aura.ring}
@@ -199,18 +210,13 @@ const aura = auraByNumber[member.number] ?? auraByNumber[1];
                     </div>
 
                     <!-- Placa inferior de la lámina -->
-                    <div class="relative z-10 pt-4 pb-1 px-1 flex items-end justify-between gap-2">
-                        <div>
-                            <h2 class="font-display font-extrabold text-xl text-white leading-tight">
-                                {member.name}
-                            </h2>
-                            <p class="text-xs sm:text-sm font-semibold text-secondary mt-0.5">
-                                {member.role}
-                            </p>
-                        </div>
-                        <span class="px-3 py-1 rounded-lg bg-primary/20 border border-secondary/35 text-xs font-display font-bold text-secondary shrink-0">
-                            Girar ↻
-                        </span>
+                    <div class="relative z-10 pt-4 pb-1 px-1">
+                        <h2 class="font-display font-extrabold text-xl text-white leading-tight">
+                            {member.name}
+                        </h2>
+                        <p class="text-sm font-semibold text-secondary mt-0.5">
+                            {member.role}
+                        </p>
                     </div>
                 </div>
             </div>
@@ -230,7 +236,7 @@ const aura = auraByNumber[member.number] ?? auraByNumber[1];
                                     {member.name}
                                 </h3>
                             </div>
-                            <span class="px-2.5 py-1 rounded-lg bg-black/45 text-secondary font-display font-bold text-xs border border-secondary/30">
+                            <span class="px-3 py-1 rounded-lg bg-black/45 text-secondary font-display font-extrabold text-sm border border-secondary/30">
                                 {member.shortName}
                             </span>
                         </div>

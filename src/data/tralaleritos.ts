@@ -18,7 +18,7 @@ export interface Salida {
     /** Ruta en /public o null cuando nadie salió y queda el hueco vacío en el álbum */
     image: string | null;
     emptyPhotoCaption?: string;
-    /** Números de lámina (1 al 6) de quienes sí asistieron; el resto aparece como hueco FALLA */
+    /** Números de lámina (1 al 7) de quienes sí asistieron; el resto aparece como hueco FALLA */
     attendees: number[];
     tiltClass: string;
 }
@@ -27,9 +27,9 @@ export const members: Member[] = [
     {
         number: 1,
         name: "Leonel Cruzado",
-        shortName: "Leonel",
-        role: "[completar]",
-        dato: "[completar]",
+        shortName: "Leish",
+        role: "DeveloperBorracho",
+        dato: "Fan #67 de Olivia Rodrigo",
         tiltClass: "tilt-left-sm",
         instagram: "https://www.instagram.com/leonl_chz/",
     },
@@ -44,9 +44,9 @@ export const members: Member[] = [
     {
         number: 3,
         name: "Ricardo Moreno",
-        shortName: "Ricardo",
-        role: "[completar]",
-        dato: "[completar]",
+        shortName: "Ginecólogo",
+        role: "Pussy Eater/Tester",
+        dato: "Scrotum of Power.",
         tiltClass: "tilt-left-md",
     },
     {
@@ -60,18 +60,26 @@ export const members: Member[] = [
     {
         number: 5,
         name: "Franco Gutierrez",
-        shortName: "Franco",
-        role: "[completar]",
-        dato: "[completar]",
+        shortName: "Quiero keke",
+        role: "Rey demonio de Rocket",
+        dato: "Noviembre 2025, calaverita los que saben",
         tiltClass: "tilt-left-sm",
     },
     {
         number: 6,
+        name: "Luciana Villar",
+        shortName: "VillarLuci28",
+        role: "Arquigympussyrat",
+        dato: "Closet Lesbian with a scissors",
+        tiltClass: "tilt-right-sm",
+    },
+    {
+        number: 7,
         name: "Eduardo Quispe",
         shortName: "Eduardo",
         role: "[completar]",
         dato: "[completar]",
-        tiltClass: "tilt-right-sm",
+        tiltClass: "tilt-left-sm",
     },
 ];
 
@@ -85,7 +93,7 @@ export const salidas: Salida[] = [
         description:
             "Nos despedimos del colegio oño",
         image: "/chau.jpeg",
-        attendees: [1, 2, 3, 4, 6],
+        attendees: [1, 2, 3, 4, 7],
         tiltClass: "tilt-left-sm",
     },
     {
@@ -96,7 +104,7 @@ export const salidas: Salida[] = [
         description:
             "Tonazo csm, la antifija",
         image: "/dec.jpeg",
-        attendees: [1, 2, 3, 4, 5, 6],
+        attendees: [1, 2, 3, 4, 5, 6, 7],
         tiltClass: "tilt-right-sm",
     },
     {
@@ -128,6 +136,6 @@ export const navLinks = [
     { href: "/", label: "Inicio" },
     { href: "/nosotros", label: "Nosotros" },
     { href: "/salidas", label: "Salidas" },
-    { href: "/amigo-secreto", label: "Amigo Secreto" },
+    { href: "/juegos", label: "Juegos" },
     { href: "/contacto", label: "Contacto" },
 ];

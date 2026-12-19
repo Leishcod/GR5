@@ -1,0 +1,155 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { members } from "../data/tralaleritos";
+---
+
+<Layout
+    title="Juegos — Los Tralaleritos"
+    description="Sala de juegos de Los Tralaleritos: elige un juego para compartir con el grupo."
+>
+    <div class="container-cosmic">
+        <header class="mb-10 max-w-2xl">
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-white mb-3">
+                Sala de <span class="text-gradient">Juegos</span>
+            </h1>
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+                Elige bro
+            </p>
+        </header>
+
+        <section
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            aria-label="Lista de juegos disponibles"
+        >
+            <!-- Card seleccionable: Amigo Secreto -->
+            <a
+                href="/amigo-secreto"
+                class="cosmic-card group relative overflow-hidden p-6 sm:p-7 flex flex-col justify-between gap-6 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
+            >
+                <div class="cosmic-grid opacity-55" aria-hidden="true"></div>
+                <div
+                    class="pointer-events-none absolute -top-20 -right-16 w-48 h-48 bg-primary/28 group-hover:bg-orchid/35 rounded-full blur-[70px] transition-colors duration-300"
+                    aria-hidden="true"
+                ></div>
+
+                <div class="relative z-10 space-y-5">
+                    <!-- Cabecera visual del juego -->
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="w-14 h-14 rounded-2xl bg-linear-to-br from-primary/35 via-orchid/25 to-cyan/25 border border-secondary/40 flex items-center justify-center shadow-[0_0_24px_rgba(108,92,231,0.35)] group-hover:scale-105 transition-transform duration-300">
+                            <svg
+                                class="w-7 h-7 text-white"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <rect
+                                    x="2"
+                                    y="4"
+                                    width="20"
+                                    height="16"
+                                    rx="3"
+                                />
+                                <path d="M3 6l9 7 9-7" />
+                            </svg>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan/15 border border-cyan/35 text-[13px] font-display font-bold text-cyan">
+                                <span class="w-1.5 h-1.5 rounded-full bg-cyan shadow-[0_0_8px_rgba(56,189,248,0.9)]"></span>
+                                Disponible
+                            </span>
+                            <span class="px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/12 text-[13px] font-display font-semibold text-slate-300">
+                                {members.length} jugadores
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Título y descripción -->
+                    <div>
+                        <h2 class="font-display font-extrabold text-2xl text-white group-hover:text-secondary transition-colors mb-2">
+                            Amigo Secreto
+                        </h2>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Sella los sobres y abrelos para que un misio te de
+                            un regalito bien chistosito.
+                        </p>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Card seleccionable: Jarrones -->
+            <a
+                href="/jarrones"
+                class="cosmic-card group relative overflow-hidden p-6 sm:p-7 flex flex-col justify-between gap-6 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
+            >
+                <div class="cosmic-grid opacity-55" aria-hidden="true"></div>
+                <div
+                    class="pointer-events-none absolute -top-20 -right-16 w-48 h-48 bg-primary/28 group-hover:bg-orchid/35 rounded-full blur-[70px] transition-colors duration-300"
+                    aria-hidden="true"
+                ></div>
+
+                <div class="relative z-10 space-y-5">
+                    <!-- Cabecera visual del juego -->
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="w-14 h-14 rounded-2xl bg-linear-to-br from-primary/35 via-orchid/25 to-cyan/25 border border-secondary/40 flex items-center justify-center shadow-[0_0_24px_rgba(108,92,231,0.35)] group-hover:scale-105 transition-transform duration-300">
+                            <svg
+                                class="w-7 h-7 text-white"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <!-- Boca del jarrón -->
+                                <path d="M8.5 3.5h7" />
+                                <path d="M9.5 3.5v2.2c-2.6 1.2-4.2 3.8-4 7.1.2 3.2 1.8 5.8 3.5 7.7h6c1.7-1.9 3.3-4.5 3.5-7.7.2-3.3-1.4-5.9-4-7.1V3.5" />
+                                <!-- Signo ? minimalista -->
+                                <path d="M10.4 10.6a1.7 1.7 0 0 1 3.3.5c0 1.2-1.7 1.5-1.7 2.6" />
+                                <circle cx="12" cy="16.4" r="0.6" fill="currentColor" stroke="none" />
+                            </svg>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan/15 border border-cyan/35 text-[13px] font-display font-bold text-cyan">
+                                <span class="w-1.5 h-1.5 rounded-full bg-cyan shadow-[0_0_8px_rgba(56,189,248,0.9)]"></span>
+                                Disponible
+                            </span>
+                            <span class="px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/12 text-[13px] font-display font-semibold text-slate-300">
+                                X jugadores
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Título y descripción -->
+                    <div>
+                        <h2 class="font-display font-extrabold text-2xl text-white group-hover:text-secondary transition-colors mb-2">
+                            Jarrones
+                        </h2>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Jarrones con musiquita o gemidos.
+                        </p>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Espacio reservado para futuros juegos -->
+            <div
+                class="cosmic-empty-slot p-6 sm:p-7 flex flex-col items-center justify-center text-center min-h-[190px] gap-3"
+                aria-hidden="true"
+            >
+                <span class="w-12 h-12 rounded-2xl bg-white/[0.04] border border-dashed border-white/20 flex items-center justify-center text-slate-400 font-display font-extrabold text-xl">
+                    +
+                </span>
+                <p class="font-display font-bold text-base text-slate-300">
+                    Ya saldrá otra vaina
+                </p>
+            </div>
+        </section>
+    </div>
+</Layout>

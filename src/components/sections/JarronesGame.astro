@@ -1,0 +1,758 @@
+---
+import Button from "../ui/Button.astro";
+import jarraImg from "../../assets/Jarra.png";
+---
+
+<div
+    id="jarrones-root"
+    data-jarra-src={jarraImg.src}
+    class="cosmic-card p-6 sm:p-8 lg:p-10 relative overflow-hidden"
+>
+    <div class="cosmic-grid opacity-50" aria-hidden="true"></div>
+
+    <!-- PANTALLA 1: CONFIGURACIÓN -->
+    <section
+        id="jar-setup-view"
+        class="relative z-10 max-w-xl mx-auto space-y-7"
+    >
+        <div class="space-y-2">
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white">
+                Configura la partida
+            </h2>
+            <p class="text-sm sm:text-base text-slate-300">
+                Elige cuántos jarrones habrá en el tablero y cuántos esconderán
+                gemidos.
+            </p>
+        </div>
+
+        <form id="jar-setup-form" class="space-y-6" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <!-- Campo JARRONES -->
+                <div class="rounded-2xl p-5 bg-white/[0.03] border border-white/10 space-y-3">
+                    <label
+                        for="jar-total-input"
+                        class="block text-sm font-display font-extrabold uppercase tracking-wider text-secondary"
+                    >
+                        Jarrones
+                    </label>
+                    <input
+                        id="jar-total-input"
+                        name="jarrones"
+                        type="number"
+                        inputmode="numeric"
+                        min="6"
+                        max="20"
+                        step="1"
+                        value="9"
+                        required
+                        class="w-full px-4 py-3 rounded-xl bg-[#0b0a17] border border-white/15 focus:border-secondary focus:outline-none text-white font-display font-extrabold text-2xl text-center transition-colors"
+                    />
+                    <p class="text-sm text-slate-400">
+                        Entero entre{" "}
+                        <span class="text-slate-200 font-semibold">6</span> y{" "}
+                        <span class="text-slate-200 font-semibold">20</span>.
+                    </p>
+                </div>
+
+                <!-- Campo GEMIDOS -->
+                <div class="rounded-2xl p-5 bg-white/[0.03] border border-white/10 space-y-3">
+                    <label
+                        for="jar-traps-input"
+                        class="block text-sm font-display font-extrabold uppercase tracking-wider text-rose-400"
+                    >
+                        Gemidos
+                    </label>
+                    <input
+                        id="jar-traps-input"
+                        name="gemidos"
+                        type="number"
+                        inputmode="numeric"
+                        min="5"
+                        max="8"
+                        step="1"
+                        value="5"
+                        required
+                        class="w-full px-4 py-3 rounded-xl bg-[#0b0a17] border border-white/15 focus:border-rose-400 focus:outline-none text-white font-display font-extrabold text-2xl text-center transition-colors"
+                    />
+                    <p id="jar-traps-hint" class="text-sm text-slate-400">
+                        Entero entre{" "}
+                        <span class="text-rose-300 font-semibold">5</span> y{" "}
+                        <span class="text-rose-300 font-semibold">8</span>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Resumen en vivo -->
+            <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.08] text-sm font-display font-semibold">
+                <span id="jar-summary-musiquita" class="text-cyan">
+                    4 jarrones con musiquita
+                </span>
+                <span id="jar-summary-gemidos" class="text-rose-300">
+                    5 jarrones con gemidos
+                </span>
+            </div>
+
+            <!-- Error de validación -->
+            <p
+                id="jar-setup-error"
+                class="hidden px-4 py-3 rounded-xl bg-rose-500/15 border border-rose-400/40 text-sm sm:text-base font-display font-semibold text-rose-200"
+                role="alert"
+            ></p>
+
+            <Button type="submit" variant="primary" class="w-full">
+                Empezar juego
+            </Button>
+        </form>
+    </section>
+
+    <!-- PANTALLA 2: TABLERO DE JARRONES -->
+    <section id="jar-play-view" class="hidden relative z-10 space-y-7">
+        <!-- Cabecera y acciones -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/[0.08]">
+            <div class="space-y-1">
+                <h2 class="font-display font-extrabold text-xl sm:text-2xl text-white">
+                    Tablero de Jarrones
+                </h2>
+                <p
+                    id="jar-config-badge"
+                    class="text-sm sm:text-base font-display font-semibold text-slate-400"
+                >
+                    9 jarrones — 5 gemidos / 4 musiquita
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+                <button
+                    id="jar-stop-audio"
+                    type="button"
+                    disabled
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] disabled:opacity-40 disabled:cursor-not-allowed border border-white/12 text-sm font-display font-bold text-slate-200 transition-all cursor-pointer"
+                >
+                    <svg
+                        class="w-4 h-4"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                        <line x1="23" y1="9" x2="17" y2="15" />
+                        <line x1="17" y1="9" x2="23" y2="15" />
+                    </svg>
+                    <span>Parar audio</span>
+                </button>
+
+                <button
+                    id="jar-reset"
+                    type="button"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary/25 hover:bg-primary/40 border border-secondary/40 text-sm font-display font-bold text-white shadow-[0_0_16px_rgba(108,92,231,0.3)] transition-all cursor-pointer"
+                >
+                    <svg
+                        class="w-4 h-4"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                        <path d="M3 3v5h5" />
+                    </svg>
+                    <span>Mezclar jarrones</span>
+                </button>
+
+                <button
+                    id="jar-back-setup"
+                    type="button"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/12 text-sm font-display font-bold text-slate-200 transition-all cursor-pointer"
+                >
+                    <span>Configurar</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Barra de stats -->
+        <div class="flex flex-wrap items-center justify-center sm:justify-end gap-3 px-4 py-3 rounded-2xl bg-white/[0.03] border border-white/[0.08] text-sm font-display font-bold">
+            <span
+                id="jar-safe-count"
+                class="px-2.5 py-1 rounded-full bg-cyan/15 border border-cyan/30 text-cyan"
+            >
+                Musiquita: 0
+            </span>
+            <span
+                id="jar-trap-count"
+                class="px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-400/35 text-rose-300"
+            >
+                Gemidos: 0
+            </span>
+            <span
+                id="jar-left-count"
+                class="px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/12 text-slate-300"
+            >
+                Quedan: 9
+            </span>
+        </div>
+
+        <!-- Grilla de jarrones -->
+        <div
+            id="jar-grid"
+            class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5"
+            aria-live="polite"
+        ></div>
+    </section>
+</div>
+
+<style>
+    @keyframes jarWobble {
+        0%,
+        100% {
+            transform: rotate(0deg) scale(1);
+        }
+        20% {
+            transform: rotate(-6deg) scale(1.04);
+        }
+        45% {
+            transform: rotate(6deg) scale(1.06);
+        }
+        70% {
+            transform: rotate(-4deg) scale(0.98);
+        }
+    }
+
+    @keyframes jarRevealPop {
+        0% {
+            transform: scale(0.86);
+            opacity: 0.4;
+        }
+        60% {
+            transform: scale(1.04);
+            opacity: 1;
+        }
+        100% {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    :global(.jar-breaking) {
+        animation: jarWobble 0.28s ease-in-out;
+    }
+
+    :global(.jar-revealed) {
+        animation: jarRevealPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        :global(.jar-breaking),
+        :global(.jar-revealed) {
+            animation: none !important;
+        }
+    }
+</style>
+
+<script>
+    const rootEl = document.getElementById("jarrones-root");
+    const JARRA_SRC = rootEl?.dataset.jarraSrc || "/Jarra.png";
+    const setupView = document.getElementById("jar-setup-view");
+    const playView = document.getElementById("jar-play-view");
+    const setupForm = document.getElementById(
+        "jar-setup-form",
+    ) as HTMLFormElement | null;
+    const totalInput = document.getElementById(
+        "jar-total-input",
+    ) as HTMLInputElement | null;
+    const trapsInput = document.getElementById(
+        "jar-traps-input",
+    ) as HTMLInputElement | null;
+    const trapsHint = document.getElementById("jar-traps-hint");
+    const summaryMusiquita = document.getElementById("jar-summary-musiquita");
+    const summaryGemidos = document.getElementById("jar-summary-gemidos");
+    const setupError = document.getElementById("jar-setup-error");
+
+    const grid = document.getElementById("jar-grid");
+    const configBadge = document.getElementById("jar-config-badge");
+    const safeCountEl = document.getElementById("jar-safe-count");
+    const trapCountEl = document.getElementById("jar-trap-count");
+    const leftCountEl = document.getElementById("jar-left-count");
+    const stopBtn = document.getElementById(
+        "jar-stop-audio",
+    ) as HTMLButtonElement | null;
+    const resetBtn = document.getElementById("jar-reset");
+    const backSetupBtn = document.getElementById("jar-back-setup");
+
+    const AUDIO_MUSIQUITA = "/audio/musiquita.mp3";
+    const AUDIO_GEMIDOS = "/audio/gemidos.mp3";
+
+    const MIN_JARS = 6;
+    const MAX_JARS = 20;
+
+    interface JarItem {
+        id: number;
+        isTrap: boolean;
+        broken: boolean;
+    }
+
+    interface DecodedTrack {
+        buffer: AudioBuffer;
+        trimStart: number;
+    }
+
+    let totalJars = 9;
+    let totalTraps = 5;
+    let jars: JarItem[] = [];
+
+    let audioCtx: AudioContext | null = null;
+    let activeSource: AudioBufferSourceNode | null = null;
+    let activeFallbackAudio: HTMLAudioElement | null = null;
+    const decodedTracks: Record<string, DecodedTrack> = {};
+    const rawAudioPromises: Record<string, Promise<ArrayBuffer>> = {
+        [AUDIO_GEMIDOS]: fetch(AUDIO_GEMIDOS).then((r) => r.arrayBuffer()),
+        [AUDIO_MUSIQUITA]: fetch(AUDIO_MUSIQUITA).then((r) => r.arrayBuffer()),
+    };
+
+    function getAudioContext(): AudioContext {
+        if (!audioCtx) {
+            const Ctx =
+                window.AudioContext ||
+                (
+                    window as unknown as {
+                        webkitAudioContext: typeof AudioContext;
+                    }
+                ).webkitAudioContext;
+            audioCtx = new Ctx();
+        }
+        return audioCtx;
+    }
+
+    function findAudioStartSeconds(
+        buffer: AudioBuffer,
+        threshold = 0.025,
+    ): number {
+        const sampleRate = buffer.sampleRate;
+        const length = buffer.length;
+        const channels = buffer.numberOfChannels;
+        let firstNonSilent = 0;
+
+        for (let i = 0; i < length; i++) {
+            let peak = 0;
+            for (let ch = 0; ch < channels; ch++) {
+                const v = Math.abs(buffer.getChannelData(ch)[i]);
+                if (v > peak) peak = v;
+            }
+            if (peak >= threshold) {
+                firstNonSilent = i;
+                break;
+            }
+        }
+
+        // Pequeño margen de 10 ms para no cortar el ataque inicial
+        return Math.max(0, firstNonSilent / sampleRate - 0.01);
+    }
+
+    async function preloadTrack(src: string): Promise<DecodedTrack | null> {
+        if (decodedTracks[src]) return decodedTracks[src];
+        try {
+            const ctx = getAudioContext();
+            const raw = await rawAudioPromises[src];
+            const buffer = await ctx.decodeAudioData(raw.slice(0));
+            const trimStart = findAudioStartSeconds(buffer);
+            decodedTracks[src] = { buffer, trimStart };
+            return decodedTracks[src];
+        } catch {
+            return null;
+        }
+    }
+
+    function warmupAudio() {
+        try {
+            const ctx = getAudioContext();
+            if (ctx.state === "suspended") {
+                ctx.resume().catch(() => {});
+            }
+            void preloadTrack(AUDIO_GEMIDOS);
+            void preloadTrack(AUDIO_MUSIQUITA);
+        } catch {
+            // Fallback silencioso
+        }
+    }
+
+    function getTrapBounds(jarCount: number): { min: number; max: number } {
+        return {
+            min: Math.ceil(jarCount / 2),
+            max: jarCount - 1,
+        };
+    }
+
+    function parseStrictInteger(raw: string): number | null {
+        const trimmed = raw.trim();
+        if (!/^\d+$/.test(trimmed)) return null;
+        return Number.parseInt(trimmed, 10);
+    }
+
+    function showError(message: string | null) {
+        if (!setupError) return;
+        if (message) {
+            setupError.textContent = message;
+            setupError.classList.remove("hidden");
+        } else {
+            setupError.textContent = "";
+            setupError.classList.add("hidden");
+        }
+    }
+
+    function sanitizeIntegerKeydown(e: KeyboardEvent) {
+        if ([".", ",", "e", "E", "+", "-"].includes(e.key)) {
+            e.preventDefault();
+        }
+    }
+
+    function updateSetupUI(autoClampTraps = false) {
+        if (!totalInput || !trapsInput) return;
+
+        const parsedTotal = parseStrictInteger(totalInput.value);
+        const validTotal =
+            parsedTotal !== null &&
+            parsedTotal >= MIN_JARS &&
+            parsedTotal <= MAX_JARS;
+
+        if (validTotal) {
+            const { min, max } = getTrapBounds(parsedTotal);
+            trapsInput.min = String(min);
+            trapsInput.max = String(max);
+
+            if (trapsHint) {
+                trapsHint.innerHTML = `Entero entre <span class="text-rose-300 font-semibold">${min}</span> y <span class="text-rose-300 font-semibold">${max}</span>.`;
+            }
+
+            let parsedTraps = parseStrictInteger(trapsInput.value);
+            if (
+                autoClampTraps &&
+                (parsedTraps === null || parsedTraps < min || parsedTraps > max)
+            ) {
+                parsedTraps =
+                    parsedTraps === null
+                        ? min
+                        : Math.min(Math.max(parsedTraps, min), max);
+                trapsInput.value = String(parsedTraps);
+            }
+
+            if (
+                parsedTraps !== null &&
+                parsedTraps >= min &&
+                parsedTraps <= max
+            ) {
+                const safe = parsedTotal - parsedTraps;
+                if (summaryMusiquita) {
+                    summaryMusiquita.textContent = `${safe} ${safe === 1 ? "jarrón" : "jarrones"} con musiquita`;
+                }
+                if (summaryGemidos) {
+                    summaryGemidos.textContent = `${parsedTraps} ${parsedTraps === 1 ? "jarrón" : "jarrones"} con gemidos`;
+                }
+            } else {
+                if (summaryMusiquita)
+                    summaryMusiquita.textContent =
+                        "Ajusta la cantidad de gemidos";
+                if (summaryGemidos)
+                    summaryGemidos.textContent = `Permitido: ${min} a ${max}`;
+            }
+        } else {
+            if (trapsHint) {
+                trapsHint.textContent = "Primero elige entre 6 y 20 jarrones.";
+            }
+            if (summaryMusiquita)
+                summaryMusiquita.textContent =
+                    "Jarrones fuera de rango (6 a 20)";
+            if (summaryGemidos) summaryGemidos.textContent = "—";
+        }
+    }
+
+    totalInput?.addEventListener("keydown", sanitizeIntegerKeydown);
+    trapsInput?.addEventListener("keydown", sanitizeIntegerKeydown);
+
+    totalInput?.addEventListener("input", () => {
+        showError(null);
+        updateSetupUI(true);
+    });
+
+    trapsInput?.addEventListener("input", () => {
+        showError(null);
+        updateSetupUI(false);
+    });
+
+    setupForm?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!totalInput || !trapsInput) return;
+
+        const parsedTotal = parseStrictInteger(totalInput.value);
+        if (
+            parsedTotal === null ||
+            parsedTotal < MIN_JARS ||
+            parsedTotal > MAX_JARS
+        ) {
+            showError(
+                `La cantidad de jarrones debe ser un número entero entre ${MIN_JARS} y ${MAX_JARS}.`,
+            );
+            totalInput.focus();
+            return;
+        }
+
+        const { min, max } = getTrapBounds(parsedTotal);
+        const parsedTraps = parseStrictInteger(trapsInput.value);
+        if (parsedTraps === null || parsedTraps < min || parsedTraps > max) {
+            showError(
+                `Para ${parsedTotal} jarrones, los gemidos deben ser un número entero entre ${min} y ${max}.`,
+            );
+            trapsInput.focus();
+            return;
+        }
+
+        showError(null);
+        totalJars = parsedTotal;
+        totalTraps = parsedTraps;
+
+        warmupAudio();
+        setupView?.classList.add("hidden");
+        playView?.classList.remove("hidden");
+        initRound();
+    });
+
+    function stopCurrentAudio() {
+        if (activeSource) {
+            try {
+                activeSource.onended = null;
+                activeSource.stop();
+                activeSource.disconnect();
+            } catch {
+                // Ya detenido
+            }
+            activeSource = null;
+        }
+        if (activeFallbackAudio) {
+            activeFallbackAudio.pause();
+            activeFallbackAudio.currentTime = 0;
+            activeFallbackAudio = null;
+        }
+        if (stopBtn) stopBtn.disabled = true;
+    }
+
+    function playAudio(src: string, isGemidos: boolean) {
+        stopCurrentAudio();
+
+        const track = decodedTracks[src];
+        if (track) {
+            const ctx = getAudioContext();
+            if (ctx.state === "suspended") {
+                ctx.resume().catch(() => {});
+            }
+
+            const source = ctx.createBufferSource();
+            source.buffer = track.buffer;
+
+            const gainNode = ctx.createGain();
+            gainNode.gain.value = isGemidos ? 2.6 : 1.2;
+
+            const compressor = ctx.createDynamicsCompressor();
+            compressor.threshold.value = -8;
+            compressor.knee.value = 12;
+            compressor.ratio.value = 8;
+            compressor.attack.value = 0.002;
+            compressor.release.value = 0.12;
+
+            source.connect(gainNode);
+            gainNode.connect(compressor);
+            compressor.connect(ctx.destination);
+
+            activeSource = source;
+            if (stopBtn) stopBtn.disabled = false;
+
+            source.onended = () => {
+                if (activeSource === source) {
+                    activeSource = null;
+                    if (stopBtn) stopBtn.disabled = true;
+                }
+            };
+
+            source.start(0, track.trimStart);
+            return;
+        }
+
+        // Fallback inmediato si aún no termina de decodificar
+        const audio = new Audio(src);
+        audio.volume = 1;
+        const fallbackOffset = isGemidos ? 2.1 : 1.1;
+        audio.addEventListener(
+            "loadedmetadata",
+            () => {
+                if (audio.duration > fallbackOffset) {
+                    audio.currentTime = fallbackOffset;
+                }
+            },
+            { once: true },
+        );
+        activeFallbackAudio = audio;
+        if (stopBtn) stopBtn.disabled = false;
+
+        audio.addEventListener("ended", () => {
+            if (activeFallbackAudio === audio) {
+                activeFallbackAudio = null;
+                if (stopBtn) stopBtn.disabled = true;
+            }
+        });
+
+        audio.play().catch(() => {});
+        void preloadTrack(src);
+    }
+
+    function shuffle<T>(arr: T[]): T[] {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function vaseImageHtml(): string {
+        return `
+            <img
+                src="${JARRA_SRC}"
+                alt=""
+                draggable="false"
+                class="w-24 h-24 sm:w-28 sm:h-28 object-contain select-none drop-shadow-[0_10px_18px_rgba(0,0,0,0.65)] transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-2"
+            />
+        `;
+    }
+
+    function updateCounters() {
+        const safeOpened = jars.filter((j) => j.broken && !j.isTrap).length;
+        const trapOpened = jars.filter((j) => j.broken && j.isTrap).length;
+        const left = jars.filter((j) => !j.broken).length;
+
+        if (safeCountEl) safeCountEl.textContent = `Musiquita: ${safeOpened}`;
+        if (trapCountEl) trapCountEl.textContent = `Gemidos: ${trapOpened}`;
+        if (leftCountEl) leftCountEl.textContent = `Quedan: ${left}`;
+    }
+
+    function renderGrid() {
+        if (!grid) return;
+        grid.innerHTML = "";
+
+        jars.forEach((jar, index) => {
+            if (!jar.broken) {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.setAttribute(
+                    "aria-label",
+                    `Romper jarrón número ${index + 1}`,
+                );
+                btn.className =
+                    "group relative rounded-2xl p-4 sm:p-5 bg-[#121124]/90 hover:bg-[#191732] border border-white/10 hover:border-amber-400/50 shadow-[0_8px_24px_rgba(0,0,0,0.35)] hover:shadow-[0_0_26px_rgba(245,158,11,0.22)] flex flex-col items-center justify-center gap-2 min-h-[170px] sm:min-h-[190px] transition-all duration-250 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400";
+
+                btn.innerHTML = `
+                    <span class="absolute top-3 left-3 px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/10 text-[13px] font-display font-bold text-slate-400">
+                        #${String(index + 1).padStart(2, "0")}
+                    </span>
+                    ${vaseImageHtml()}
+                    <span class="text-sm font-display font-semibold text-slate-400 group-hover:text-amber-300 transition-colors">
+                        Tocar para romper
+                    </span>
+                `;
+
+                btn.addEventListener("click", () => {
+                    btn.disabled = true;
+                    jar.broken = true;
+                    if (jar.isTrap) {
+                        playAudio(AUDIO_GEMIDOS, true);
+                    } else {
+                        playAudio(AUDIO_MUSIQUITA, false);
+                    }
+                    renderGrid();
+                    updateCounters();
+                });
+
+                grid.appendChild(btn);
+            } else {
+                const card = document.createElement("div");
+                if (jar.isTrap) {
+                    card.className =
+                        "jar-revealed relative rounded-2xl p-4 sm:p-5 bg-rose-950/45 border border-rose-500/60 shadow-[0_0_26px_rgba(244,63,94,0.28)] flex flex-col items-center justify-center text-center gap-3 min-h-[170px] sm:min-h-[190px]";
+                    card.innerHTML = `
+                        <span class="absolute top-3 left-3 px-2 py-0.5 rounded-md bg-rose-500/20 border border-rose-400/35 text-[13px] font-display font-bold text-rose-300">
+                            #${String(index + 1).padStart(2, "0")}
+                        </span>
+                        <div class="w-14 h-14 rounded-2xl bg-rose-500/20 border border-rose-400/50 flex items-center justify-center text-rose-300 shadow-[0_0_20px_rgba(244,63,94,0.35)]">
+                            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                            </svg>
+                        </div>
+                        <p class="font-display font-extrabold text-lg text-rose-300">
+                            GEMIDOS
+                        </p>
+                    `;
+                } else {
+                    card.className =
+                        "jar-revealed relative rounded-2xl p-4 sm:p-5 bg-cyan-950/30 border border-cyan/40 shadow-[0_0_22px_rgba(56,189,248,0.16)] flex flex-col items-center justify-center text-center gap-3 min-h-[170px] sm:min-h-[190px]";
+                    card.innerHTML = `
+                        <span class="absolute top-3 left-3 px-2 py-0.5 rounded-md bg-cyan/15 border border-cyan/30 text-[13px] font-display font-bold text-cyan">
+                            #${String(index + 1).padStart(2, "0")}
+                        </span>
+                        <div class="w-14 h-14 rounded-2xl bg-cyan/15 border border-cyan/40 flex items-center justify-center text-cyan shadow-[0_0_18px_rgba(56,189,248,0.28)]">
+                            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M9 18V5l12-2v13" />
+                                <circle cx="6" cy="18" r="3" />
+                                <circle cx="18" cy="16" r="3" />
+                            </svg>
+                        </div>
+                        <p class="font-display font-extrabold text-lg text-cyan">
+                            MUSIQUITA
+                        </p>
+                    `;
+                }
+                grid.appendChild(card);
+            }
+        });
+    }
+
+    function initRound() {
+        stopCurrentAudio();
+        const flags: boolean[] = [
+            ...Array(totalTraps).fill(true),
+            ...Array(totalJars - totalTraps).fill(false),
+        ];
+        const shuffled = shuffle(flags);
+        jars = shuffled.map((isTrap, i) => ({
+            id: i,
+            isTrap,
+            broken: false,
+        }));
+
+        if (configBadge) {
+            const safeTotal = totalJars - totalTraps;
+            configBadge.textContent = `${totalJars} jarrones — ${totalTraps} gemidos / ${safeTotal} musiquita`;
+        }
+
+        renderGrid();
+        updateCounters();
+    }
+
+    stopBtn?.addEventListener("click", stopCurrentAudio);
+    resetBtn?.addEventListener("click", initRound);
+
+    backSetupBtn?.addEventListener("click", () => {
+        stopCurrentAudio();
+        playView?.classList.add("hidden");
+        setupView?.classList.remove("hidden");
+        updateSetupUI(false);
+    });
+
+    window.addEventListener("beforeunload", stopCurrentAudio);
+
+    updateSetupUI(true);
+</script>
