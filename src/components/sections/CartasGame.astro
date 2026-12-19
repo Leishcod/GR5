@@ -435,7 +435,7 @@
     const clearHistoryBtn = document.getElementById("carta-clear-history");
 
     type CardOutcome =
-        | "1"
+        | "A"
         | "2"
         | "3"
         | "4"
@@ -450,9 +450,9 @@
         | "K"
         | "JOKER";
 
-    // 14 resultados equiprobables: 1..10, J (11), Q (12), K (13) y Joker
+    // 14 resultados equiprobables: A, 2..10, J, Q, K y Joker
     const OUTCOMES: CardOutcome[] = [
-        "1",
+        "A",
         "2",
         "3",
         "4",
@@ -470,9 +470,9 @@
 
     const COOLDOWN_SECONDS = 6;
 
-    // Coordenadas clásicas de naipes (x%, y%) para los diamantes del 1 al 10
+    // Coordenadas clásicas de naipes (x%, y%) para los diamantes del A al 10
     const PIP_LAYOUTS: Record<string, Array<[number, number]>> = {
-        "1": [[50, 50]],
+        A: [[50, 50]],
         "2": [[50, 18], [50, 82]],
         "3": [[50, 16], [50, 50], [50, 84]],
         "4": [[26, 18], [74, 18], [26, 82], [74, 82]],
@@ -597,7 +597,7 @@
 
         historyWrap.classList.remove("hidden");
         historyList.innerHTML = "";
-        history.slice(0, 12).forEach((item, idx) => {
+        history.slice(0, 7).forEach((item, idx) => {
             const pill = document.createElement("span");
             const isJoker = item === "JOKER";
             if (isJoker) {
@@ -638,10 +638,10 @@
         cornerBottom.textContent = outcome;
         cornerBottom.style.color = "#fb7185";
 
-        // Centro: diamantes contabilizando el número (1-10) o figura (J/Q/K)
+        // Centro: diamantes contabilizando el número (A-10) o figura (J/Q/K)
         const pips = PIP_LAYOUTS[outcome];
         if (pips) {
-            const size = outcome === "1" ? 72 : pips.length >= 9 ? 28 : 34;
+            const size = outcome === "A" ? 72 : pips.length >= 9 ? 28 : 34;
             centerEl.innerHTML = pips
                 .map(
                     ([x, y]) =>
