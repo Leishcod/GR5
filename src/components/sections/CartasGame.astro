@@ -1,0 +1,683 @@
+---
+---
+
+<div class="cosmic-card hover:!transform-none p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+    <div class="cosmic-grid opacity-50" aria-hidden="true"></div>
+
+    <div class="relative z-10 flex flex-col items-center gap-8">
+        <!-- Escena 3D de la carta centrada con tamaño real de naipe rectangular -->
+        <div class="cartas-scene">
+            <div
+                id="carta-card"
+                class="cartas-card"
+                data-revealed="false"
+                aria-live="polite"
+            >
+                <!-- DORSO DE LA CARTA (VOLTEADA) -->
+                <div class="cartas-face cartas-face-back holo-sticker-border">
+                    <div class="carta-surface carta-surface-back">
+                        <div class="cosmic-grid opacity-70" aria-hidden="true"></div>
+                        <div class="carta-back-glow" aria-hidden="true"></div>
+
+                        <div class="carta-inner-frame">
+                            <span class="carta-star carta-star-tl">✦</span>
+                            <span class="carta-star carta-star-tr">✦</span>
+                            <span class="carta-star carta-star-bl">✦</span>
+                            <span class="carta-star carta-star-br">✦</span>
+
+                            <div class="carta-back-emblem">
+                                <span class="carta-back-q">?</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARA REVELADA -->
+                <div class="cartas-face cartas-face-front holo-sticker-border">
+                    <div class="carta-surface carta-surface-front">
+                        <div class="holo-sheen" aria-hidden="true"></div>
+                        <div id="carta-front-glow" class="carta-front-glow" aria-hidden="true"></div>
+
+                        <div class="carta-front-frame">
+                            <!-- Esquina superior izquierda (solo número/letra, sin símbolo) -->
+                            <div id="carta-corner-top" class="carta-corner carta-corner-top"></div>
+
+                            <!-- Zona central: diamantes (1-10), figura (J/Q/K) o Joker -->
+                            <div id="carta-center" class="carta-center"></div>
+
+                            <!-- Esquina inferior derecha (solo número/letra, sin símbolo) -->
+                            <div id="carta-corner-bottom" class="carta-corner carta-corner-bottom"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botón sin relleno, borde blanco que se ilumina arcoíris en hover/active -->
+        <button
+            id="carta-action-btn"
+            type="button"
+            class="carta-outline-btn"
+        >
+            <span id="carta-action-label" class="carta-outline-btn-text">REVELAR</span>
+        </button>
+
+        <!-- Historial reciente -->
+        <div
+            id="carta-history-wrap"
+            class="hidden w-full max-w-lg pt-6 border-t border-white/[0.08] flex flex-col items-center gap-3.5"
+        >
+            <div class="w-full flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-sm font-display font-extrabold text-cyan">
+                        Últimas cartas
+                    </span>
+                    <span
+                        id="carta-total-drawn"
+                        class="px-2.5 py-0.5 rounded-full bg-cyan/15 border border-cyan/35 text-cyan font-display font-extrabold text-sm"
+                    >
+                        0
+                    </span>
+                </div>
+                <button
+                    id="carta-clear-history"
+                    type="button"
+                    class="px-3 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-400/30 text-sm font-display font-bold text-rose-300 hover:text-rose-200 transition-colors cursor-pointer"
+                >
+                    Limpiar
+                </button>
+            </div>
+            <div
+                id="carta-history-list"
+                class="flex flex-wrap items-center justify-center gap-2"
+            ></div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* ===== NAIPE RECTANGULAR EN 3D ===== */
+    .cartas-scene {
+        width: 248px;
+        height: 364px;
+        perspective: 1200px;
+        flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+        .cartas-scene {
+            width: 272px;
+            height: 398px;
+        }
+    }
+
+    .cartas-card {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cartas-card[data-revealed="true"] {
+        transform: rotateY(180deg);
+    }
+
+    .cartas-face {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+    }
+
+    .cartas-face-back {
+        transform: rotateY(0deg) translateZ(1px);
+    }
+
+    .cartas-face-front {
+        transform: rotateY(180deg) translateZ(1px);
+    }
+
+    .carta-surface {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: calc(1.35rem - 2px);
+        padding: 14px;
+        overflow: hidden;
+        display: flex;
+        align-items: stretch;
+        justify-content: stretch;
+    }
+
+    .carta-surface-back {
+        background: #0c0b18;
+    }
+
+    .carta-surface-front {
+        background: #0e0d1d;
+    }
+
+    .carta-back-glow {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(
+            circle at 50% 40%,
+            rgba(108, 92, 231, 0.35),
+            rgba(192, 132, 252, 0.14) 45%,
+            transparent 72%
+        );
+    }
+
+    .carta-front-glow {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(
+            circle at 50% 45%,
+            rgba(244, 63, 94, 0.16),
+            rgba(108, 92, 231, 0.12) 45%,
+            transparent 74%
+        );
+    }
+
+    .carta-front-glow.is-joker {
+        background: radial-gradient(
+            circle at 50% 45%,
+            rgba(251, 191, 36, 0.22),
+            rgba(192, 132, 252, 0.14) 48%,
+            transparent 75%
+        );
+    }
+
+    .carta-inner-frame,
+    .carta-front-frame {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        height: 100%;
+        border-radius: 1rem;
+    }
+
+    .carta-inner-frame {
+        border: 1px solid rgba(162, 155, 254, 0.35);
+        background: rgba(255, 255, 255, 0.025);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .carta-front-frame {
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.02);
+    }
+
+    .carta-star {
+        position: absolute;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 0.9rem;
+        color: rgba(162, 155, 254, 0.72);
+    }
+    .carta-star-tl { top: 12px; left: 14px; }
+    .carta-star-tr { top: 12px; right: 14px; }
+    .carta-star-bl { bottom: 12px; left: 14px; }
+    .carta-star-br { bottom: 12px; right: 14px; }
+
+    .carta-back-emblem {
+        width: 96px;
+        height: 96px;
+        border-radius: 1.15rem;
+        background: linear-gradient(135deg, rgba(108, 92, 231, 0.38), rgba(192, 132, 252, 0.24), rgba(56, 189, 248, 0.24));
+        border: 1px solid rgba(162, 155, 254, 0.45);
+        box-shadow: 0 0 32px rgba(108, 92, 231, 0.45);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .carta-back-q {
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 3.75rem;
+        line-height: 1;
+        color: #ffffff;
+        user-select: none;
+    }
+
+    :global(.carta-court-letter) {
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 4.5rem;
+        line-height: 1;
+        color: #ffffff;
+        user-select: none;
+    }
+
+    /* Esquinas de la carta revelada */
+    .carta-corner {
+        position: absolute;
+        z-index: 20;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 1.75rem;
+        line-height: 1;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        user-select: none;
+    }
+
+    .carta-corner-top {
+        top: 14px;
+        left: 16px;
+    }
+
+    .carta-corner-bottom {
+        bottom: 14px;
+        right: 16px;
+        transform: rotate(180deg);
+    }
+
+    /* Zona central donde van los diamantes, corte o Joker */
+    .carta-center {
+        position: absolute;
+        top: 44px;
+        bottom: 44px;
+        left: 34px;
+        right: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    :global(.carta-pip) {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        color: #fb7185;
+        filter: drop-shadow(0 0 10px rgba(244, 63, 94, 0.5));
+        pointer-events: none;
+    }
+
+    :global(.carta-court-box) {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        height: 100%;
+        border-radius: 0.85rem;
+        border: 1px solid rgba(251, 113, 133, 0.3);
+        background: radial-gradient(circle at 50% 45%, rgba(244, 63, 94, 0.14), transparent 72%);
+    }
+
+    /* ===== BOTÓN SIN RELLENO CON BORDE BLANCO -> ARCOÍRIS EN HOVER/ACTIVE ===== */
+    .carta-outline-btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 220px;
+        padding: 0.9rem 2.4rem;
+        background: transparent;
+        border: 2px solid #ffffff;
+        border-radius: 4px;
+        color: #ffffff;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 1rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition:
+            border-color 0.25s ease,
+            box-shadow 0.25s ease,
+            transform 0.2s ease,
+            opacity 0.25s ease;
+    }
+
+    .carta-outline-btn::before {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        border-radius: 4px;
+        padding: 2px;
+        background: linear-gradient(
+            90deg,
+            #6c5ce7,
+            #ec4899,
+            #fbbf24,
+            #34d399,
+            #38bdf8,
+            #6c5ce7
+        );
+        background-size: 300% 100%;
+        animation: rainbow-flow 3.5s linear infinite;
+        -webkit-mask:
+            linear-gradient(#fff 0 0) content-box,
+            linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0;
+        transition: opacity 0.25s ease;
+        pointer-events: none;
+    }
+
+    .carta-outline-btn:not(:disabled):hover,
+    .carta-outline-btn:not(:disabled):active,
+    .carta-outline-btn:not(:disabled):focus-visible {
+        border-color: transparent;
+        box-shadow:
+            0 0 20px rgba(236, 72, 153, 0.45),
+            0 0 36px rgba(56, 189, 248, 0.3);
+        outline: none;
+    }
+
+    .carta-outline-btn:not(:disabled):hover::before,
+    .carta-outline-btn:not(:disabled):active::before,
+    .carta-outline-btn:not(:disabled):focus-visible::before {
+        opacity: 1;
+    }
+
+    .carta-outline-btn:not(:disabled):active {
+        transform: scale(0.98);
+    }
+
+    .carta-outline-btn:not(:disabled):hover .carta-outline-btn-text,
+    .carta-outline-btn:not(:disabled):active .carta-outline-btn-text {
+        background: linear-gradient(
+            90deg,
+            #a29bfe,
+            #f472b6,
+            #fbbf24,
+            #34d399,
+            #38bdf8,
+            #a29bfe
+        );
+        background-size: 300% 100%;
+        animation: rainbow-flow 3.5s linear infinite;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .carta-outline-btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .cartas-card,
+        .carta-outline-btn,
+        .carta-outline-btn::before {
+            transition: none !important;
+            animation: none !important;
+        }
+    }
+</style>
+
+<script>
+    const cardEl = document.getElementById("carta-card");
+    const actionBtn = document.getElementById("carta-action-btn") as HTMLButtonElement | null;
+    const actionLabel = document.getElementById("carta-action-label");
+    const centerEl = document.getElementById("carta-center");
+    const cornerTop = document.getElementById("carta-corner-top");
+    const cornerBottom = document.getElementById("carta-corner-bottom");
+    const frontGlow = document.getElementById("carta-front-glow");
+    const historyWrap = document.getElementById("carta-history-wrap");
+    const historyList = document.getElementById("carta-history-list");
+    const totalDrawnEl = document.getElementById("carta-total-drawn");
+    const clearHistoryBtn = document.getElementById("carta-clear-history");
+
+    type CardOutcome =
+        | "1"
+        | "2"
+        | "3"
+        | "4"
+        | "5"
+        | "6"
+        | "7"
+        | "8"
+        | "9"
+        | "10"
+        | "J"
+        | "Q"
+        | "K"
+        | "JOKER";
+
+    // 14 resultados equiprobables: 1..10, J (11), Q (12), K (13) y Joker
+    const OUTCOMES: CardOutcome[] = [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "J",
+        "Q",
+        "K",
+        "JOKER",
+    ];
+
+    const COOLDOWN_SECONDS = 6;
+
+    // Coordenadas clásicas de naipes (x%, y%) para los diamantes del 1 al 10
+    const PIP_LAYOUTS: Record<string, Array<[number, number]>> = {
+        "1": [[50, 50]],
+        "2": [[50, 18], [50, 82]],
+        "3": [[50, 16], [50, 50], [50, 84]],
+        "4": [[26, 18], [74, 18], [26, 82], [74, 82]],
+        "5": [[26, 18], [74, 18], [50, 50], [26, 82], [74, 82]],
+        "6": [[26, 16], [74, 16], [26, 50], [74, 50], [26, 84], [74, 84]],
+        "7": [[26, 16], [74, 16], [50, 33], [26, 50], [74, 50], [26, 84], [74, 84]],
+        "8": [[26, 16], [74, 16], [50, 33], [26, 50], [74, 50], [50, 67], [26, 84], [74, 84]],
+        "9": [[26, 13], [74, 13], [26, 37], [74, 37], [50, 50], [26, 63], [74, 63], [26, 87], [74, 87]],
+        "10": [[26, 12], [74, 12], [50, 25], [26, 38], [74, 38], [26, 62], [74, 62], [50, 75], [26, 88], [74, 88]],
+    };
+
+    function diamondSvg(sizePx: number): string {
+        return `
+            <svg width="${sizePx}" height="${sizePx}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 1.8 L20.4 12 L12 22.2 L3.6 12 Z" />
+            </svg>
+        `;
+    }
+
+    const BIG_JOKER_SVG = `
+        <svg width="164" height="164" style="color:#ffffff;filter:drop-shadow(0 0 20px rgba(251,191,36,0.4));" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-label="Joker">
+            <path d="M22 28 C21 17 26 9 35 8 C37 8 38 10 36 12 C34 15 39 18 42 28" />
+            <path d="M22 26 C15 21 10 23 9 29" />
+            <path d="M42 26 C49 21 54 23 55 29" />
+            <circle cx="38.5" cy="10.5" r="2.3" />
+            <circle cx="8.5" cy="31.5" r="2.3" />
+            <circle cx="55.5" cy="31.5" r="2.3" />
+            <path d="M22 28 C20 35 23 42 32 42 C41 42 44 35 42 28" />
+            <circle cx="27.5" cy="32" r="1.4" fill="currentColor" stroke="none" />
+            <circle cx="36.5" cy="32" r="1.4" fill="currentColor" stroke="none" />
+            <path d="M25.5 29.5 Q27.5 28 29.5 29.5" />
+            <path d="M34.5 29.5 Q36.5 28 38.5 29.5" />
+            <path d="M26 36 Q32 40.5 38 36" />
+            <path d="M27.5 36.8 Q32 38.5 36.5 36.8" />
+            <path d="M23 42 C16 44 13 49 14 54 L20 51 L25 56 L32 51 L39 56 L44 51 L50 54 C51 49 48 44 41 42" />
+            <circle cx="14" cy="56" r="1.8" />
+            <circle cx="25" cy="58" r="1.8" />
+            <circle cx="39" cy="58" r="1.8" />
+            <circle cx="50" cy="56" r="1.8" />
+        </svg>
+    `;
+
+    const MINI_JOKER_SVG = `
+        <svg width="22" height="22" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 28 C21 17 26 9 35 8 C37 8 38 10 36 12 C34 15 39 18 42 28" />
+            <path d="M22 26 C15 21 10 23 9 29" />
+            <path d="M42 26 C49 21 54 23 55 29" />
+            <circle cx="38.5" cy="10.5" r="2.6" />
+            <circle cx="8.5" cy="31.5" r="2.6" />
+            <circle cx="55.5" cy="31.5" r="2.6" />
+            <path d="M22 28 C20 35 23 42 32 42 C41 42 44 35 42 28" />
+            <path d="M26 36 Q32 40.5 38 36" />
+            <path d="M23 42 C16 44 13 49 14 54 L20 51 L25 56 L32 51 L39 56 L44 51 L50 54 C51 49 48 44 41 42" />
+        </svg>
+    `;
+
+    let isRevealed = false;
+    let cooldownRemaining = 0;
+    let cooldownTimer: number | null = null;
+    const history: CardOutcome[] = [];
+
+    function randomOutcome(): CardOutcome {
+        const max = OUTCOMES.length;
+        if (window.crypto && window.crypto.getRandomValues) {
+            const limit = Math.floor(0xffffffff / max) * max;
+            const buf = new Uint32Array(1);
+            let value = 0;
+            do {
+                window.crypto.getRandomValues(buf);
+                value = buf[0];
+            } while (value >= limit);
+            return OUTCOMES[value % max];
+        }
+        return OUTCOMES[Math.floor(Math.random() * max)];
+    }
+
+    function setButtonText(text: string) {
+        if (actionLabel) actionLabel.textContent = text;
+    }
+
+    function stopCooldown() {
+        if (cooldownTimer !== null) {
+            window.clearInterval(cooldownTimer);
+            cooldownTimer = null;
+        }
+        cooldownRemaining = 0;
+    }
+
+    function startCooldown() {
+        stopCooldown();
+        if (!actionBtn) return;
+
+        cooldownRemaining = COOLDOWN_SECONDS;
+        actionBtn.disabled = true;
+        setButtonText(`ESPERA ${cooldownRemaining}s`);
+
+        cooldownTimer = window.setInterval(() => {
+            cooldownRemaining -= 1;
+            if (cooldownRemaining <= 0) {
+                stopCooldown();
+                if (actionBtn) {
+                    actionBtn.disabled = false;
+                    setButtonText(isRevealed ? "NUEVA CARTA" : "REVELAR");
+                }
+            } else {
+                setButtonText(`ESPERA ${cooldownRemaining}s`);
+            }
+        }, 1000);
+    }
+
+    function renderHistory() {
+        if (!historyWrap || !historyList) return;
+        if (totalDrawnEl) {
+            totalDrawnEl.textContent = String(history.length);
+        }
+
+        if (history.length === 0) {
+            historyWrap.classList.add("hidden");
+            historyList.innerHTML = "";
+            return;
+        }
+
+        historyWrap.classList.remove("hidden");
+        historyList.innerHTML = "";
+        history.slice(0, 12).forEach((item, idx) => {
+            const pill = document.createElement("span");
+            const isJoker = item === "JOKER";
+            if (isJoker) {
+                pill.className =
+                    "inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-300/45 text-white";
+                pill.setAttribute("aria-label", "Joker");
+                pill.setAttribute("title", "Joker");
+                pill.innerHTML = MINI_JOKER_SVG;
+            } else {
+                pill.className =
+                    idx === 0
+                        ? "px-3 py-1 rounded-lg bg-primary/30 border border-secondary/50 text-white font-display font-extrabold text-sm"
+                        : "px-3 py-1 rounded-lg bg-white/[0.05] border border-white/12 text-slate-300 font-display font-bold text-sm";
+                pill.textContent = item;
+            }
+            historyList.appendChild(pill);
+        });
+    }
+
+    function applyOutcome(outcome: CardOutcome) {
+        if (!centerEl || !cornerTop || !cornerBottom) return;
+
+        const isJoker = outcome === "JOKER";
+        frontGlow?.classList.toggle("is-joker", isJoker);
+
+        if (isJoker) {
+            cornerTop.innerHTML = MINI_JOKER_SVG;
+            cornerTop.style.color = "#fde68a";
+            cornerBottom.innerHTML = MINI_JOKER_SVG;
+            cornerBottom.style.color = "#fde68a";
+            centerEl.innerHTML = BIG_JOKER_SVG;
+            return;
+        }
+
+        // Esquinas: solo el número o letra (sin símbolo debajo)
+        cornerTop.textContent = outcome;
+        cornerTop.style.color = "#fb7185";
+        cornerBottom.textContent = outcome;
+        cornerBottom.style.color = "#fb7185";
+
+        // Centro: diamantes contabilizando el número (1-10) o figura (J/Q/K)
+        const pips = PIP_LAYOUTS[outcome];
+        if (pips) {
+            const size = outcome === "1" ? 72 : pips.length >= 9 ? 28 : 34;
+            centerEl.innerHTML = pips
+                .map(
+                    ([x, y]) =>
+                        `<span class="carta-pip" style="left:${x}%;top:${y}%;">${diamondSvg(size)}</span>`,
+                )
+                .join("");
+        } else {
+            // J, Q, K
+            centerEl.innerHTML = `
+                <div class="carta-court-box">
+                    <span class="carta-court-letter">${outcome}</span>
+                </div>
+            `;
+        }
+    }
+
+    actionBtn?.addEventListener("click", () => {
+        if (!cardEl || !actionBtn || cooldownRemaining > 0) return;
+
+        if (!isRevealed) {
+            const outcome = randomOutcome();
+            applyOutcome(outcome);
+            isRevealed = true;
+            cardEl.dataset.revealed = "true";
+            history.unshift(outcome);
+            renderHistory();
+            startCooldown();
+        } else {
+            isRevealed = false;
+            cardEl.dataset.revealed = "false";
+            setButtonText("REVELAR");
+        }
+    });
+
+    clearHistoryBtn?.addEventListener("click", () => {
+        history.length = 0;
+        renderHistory();
+    });
+</script>
