@@ -43,7 +43,7 @@ import jarraImg from "../../assets/Jarra.png";
                         min="6"
                         max="20"
                         step="1"
-                        value="9"
+                        value="10"
                         required
                         class="w-full px-4 py-3 rounded-xl bg-[#0b0a17] border border-white/15 focus:border-secondary focus:outline-none text-white font-display font-extrabold text-2xl text-center transition-colors"
                     />
@@ -68,7 +68,7 @@ import jarraImg from "../../assets/Jarra.png";
                         type="number"
                         inputmode="numeric"
                         min="5"
-                        max="8"
+                        max="9"
                         step="1"
                         value="5"
                         required
@@ -77,7 +77,7 @@ import jarraImg from "../../assets/Jarra.png";
                     <p id="jar-traps-hint" class="text-sm text-slate-400">
                         Entero entre{" "}
                         <span class="text-rose-300 font-semibold">5</span> y{" "}
-                        <span class="text-rose-300 font-semibold">8</span>.
+                        <span class="text-rose-300 font-semibold">9</span>.
                     </p>
                 </div>
             </div>
@@ -85,7 +85,7 @@ import jarraImg from "../../assets/Jarra.png";
             <!-- Resumen en vivo -->
             <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.08] text-sm font-display font-semibold">
                 <span id="jar-summary-musiquita" class="text-cyan">
-                    4 jarrones con musiquita
+                    5 jarrones con musiquita
                 </span>
                 <span id="jar-summary-gemidos" class="text-rose-300">
                     5 jarrones con gemidos
@@ -117,7 +117,7 @@ import jarraImg from "../../assets/Jarra.png";
                     id="jar-config-badge"
                     class="text-sm sm:text-base font-display font-semibold text-slate-400"
                 >
-                    9 jarrones — 5 gemidos / 4 musiquita
+                    10 jarrones — 5 gemidos / 5 musiquita
                 </p>
             </div>
 
@@ -194,7 +194,7 @@ import jarraImg from "../../assets/Jarra.png";
                 id="jar-left-count"
                 class="px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/12 text-slate-300"
             >
-                Quedan: 9
+                Quedan: 10
             </span>
         </div>
 
@@ -302,7 +302,7 @@ import jarraImg from "../../assets/Jarra.png";
         trimStart: number;
     }
 
-    let totalJars = 9;
+    let totalJars = 10;
     let totalTraps = 5;
     let jars: JarItem[] = [];
 
@@ -654,9 +654,6 @@ import jarraImg from "../../assets/Jarra.png";
                     "group relative rounded-2xl p-4 sm:p-5 bg-[#121124]/90 hover:bg-[#191732] border border-white/10 hover:border-amber-400/50 shadow-[0_8px_24px_rgba(0,0,0,0.35)] hover:shadow-[0_0_26px_rgba(245,158,11,0.22)] flex flex-col items-center justify-center gap-2 min-h-[170px] sm:min-h-[190px] transition-all duration-250 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400";
 
                 btn.innerHTML = `
-                    <span class="absolute top-3 left-3 px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/10 text-[13px] font-display font-bold text-slate-400">
-                        #${String(index + 1).padStart(2, "0")}
-                    </span>
                     ${vaseImageHtml()}
                     <span class="text-sm font-display font-semibold text-slate-400 group-hover:text-amber-300 transition-colors">
                         Tocar para romper
@@ -680,39 +677,27 @@ import jarraImg from "../../assets/Jarra.png";
                 const card = document.createElement("div");
                 if (jar.isTrap) {
                     card.className =
-                        "jar-revealed relative rounded-2xl p-4 sm:p-5 bg-rose-950/45 border border-rose-500/60 shadow-[0_0_26px_rgba(244,63,94,0.28)] flex flex-col items-center justify-center text-center gap-3 min-h-[170px] sm:min-h-[190px]";
+                        "jar-revealed relative rounded-2xl p-4 sm:p-5 bg-rose-950/45 border border-rose-500/60 shadow-[0_0_26px_rgba(244,63,94,0.28)] flex flex-col items-center justify-center text-center min-h-[170px] sm:min-h-[190px]";
                     card.innerHTML = `
-                        <span class="absolute top-3 left-3 px-2 py-0.5 rounded-md bg-rose-500/20 border border-rose-400/35 text-[13px] font-display font-bold text-rose-300">
-                            #${String(index + 1).padStart(2, "0")}
-                        </span>
-                        <div class="w-14 h-14 rounded-2xl bg-rose-500/20 border border-rose-400/50 flex items-center justify-center text-rose-300 shadow-[0_0_20px_rgba(244,63,94,0.35)]">
-                            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <div class="w-16 h-16 rounded-2xl bg-rose-500/20 border border-rose-400/50 flex items-center justify-center text-rose-300 shadow-[0_0_20px_rgba(244,63,94,0.35)]">
+                            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
                                 <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
                                 <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
                             </svg>
                         </div>
-                        <p class="font-display font-extrabold text-lg text-rose-300">
-                            GEMIDOS
-                        </p>
                     `;
                 } else {
                     card.className =
-                        "jar-revealed relative rounded-2xl p-4 sm:p-5 bg-cyan-950/30 border border-cyan/40 shadow-[0_0_22px_rgba(56,189,248,0.16)] flex flex-col items-center justify-center text-center gap-3 min-h-[170px] sm:min-h-[190px]";
+                        "jar-revealed relative rounded-2xl p-4 sm:p-5 bg-cyan-950/30 border border-cyan/40 shadow-[0_0_22px_rgba(56,189,248,0.16)] flex flex-col items-center justify-center text-center min-h-[170px] sm:min-h-[190px]";
                     card.innerHTML = `
-                        <span class="absolute top-3 left-3 px-2 py-0.5 rounded-md bg-cyan/15 border border-cyan/30 text-[13px] font-display font-bold text-cyan">
-                            #${String(index + 1).padStart(2, "0")}
-                        </span>
-                        <div class="w-14 h-14 rounded-2xl bg-cyan/15 border border-cyan/40 flex items-center justify-center text-cyan shadow-[0_0_18px_rgba(56,189,248,0.28)]">
-                            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <div class="w-16 h-16 rounded-2xl bg-cyan/15 border border-cyan/40 flex items-center justify-center text-cyan shadow-[0_0_18px_rgba(56,189,248,0.28)]">
+                            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M9 18V5l12-2v13" />
                                 <circle cx="6" cy="18" r="3" />
                                 <circle cx="18" cy="16" r="3" />
                             </svg>
                         </div>
-                        <p class="font-display font-extrabold text-lg text-cyan">
-                            MUSIQUITA
-                        </p>
                     `;
                 }
                 grid.appendChild(card);
