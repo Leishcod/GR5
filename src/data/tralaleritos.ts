@@ -31,6 +31,7 @@ export const members: Member[] = [
         role: "DeveloperBorracho",
         dato: "Fan #67 de Olivia Rodrigo",
         tiltClass: "tilt-left-sm",
+        photo: "/presentation/Leonel.png",
         instagram: "https://www.instagram.com/leonl_chz/",
     },
     {
@@ -48,6 +49,7 @@ export const members: Member[] = [
         role: "Pussy Eater/Tester",
         dato: "Scrotum of Power.",
         tiltClass: "tilt-left-md",
+        photo: "/presentation/Ricardo.png",
     },
     {
         number: 4,
@@ -71,7 +73,7 @@ export const members: Member[] = [
         name: "Luciana Villar",
         shortName: "VillarLuci28",
         role: "Arquigympussyrat",
-        dato: "Closet Lesbian with a scissors",
+        dato: "Closet Lesbian with scissors",
         tiltClass: "tilt-right-sm",
     },
     {
