@@ -154,7 +154,7 @@ export const salidas: Salida[] = [
         description: "Llegaron las antifallas",
         image: "/CumpleL.png", // Reemplaza null por "/nombre-de-tu-foto.jpg" cuando la subas a public/
         emptyPhotoCaption: "[completar foto]",
-        attendees: [1, 2, 3, 4, 5, 6, 7],
+        attendees: [1, 2, 3, 4, 5, 6],
         tiltClass: "tilt-right-sm",
     },
 ];
