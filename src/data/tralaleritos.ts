@@ -18,7 +18,7 @@ export interface Salida {
     /** Ruta en /public o null cuando nadie salió y queda el hueco vacío en el álbum */
     image: string | null;
     emptyPhotoCaption?: string;
-    /** Números de lámina (1 al 7) de quienes sí asistieron; el resto aparece como hueco FALLA */
+    /** Números de lámina (1 al 6) de quienes sí asistieron; el resto aparece como hueco FALLA */
     attendees: number[];
     tiltClass: string;
 }
@@ -67,19 +67,11 @@ export const members: Member[] = [
     },
     {
         number: 6,
-        name: "Luciana Villar",
-        shortName: "Luciana",
-        role: "[completar]",
-        dato: "[completar]",
-        tiltClass: "tilt-right-sm",
-    },
-    {
-        number: 7,
         name: "Eduardo Quispe",
         shortName: "Eduardo",
         role: "[completar]",
         dato: "[completar]",
-        tiltClass: "tilt-left-md",
+        tiltClass: "tilt-right-sm",
     },
 ];
 
@@ -93,7 +85,7 @@ export const salidas: Salida[] = [
         description:
             "Nos despedimos del colegio oño",
         image: "/chau.jpeg",
-        attendees: [1, 2, 3, 4, 7],
+        attendees: [1, 2, 3, 4, 6],
         tiltClass: "tilt-left-sm",
     },
     {
@@ -104,7 +96,7 @@ export const salidas: Salida[] = [
         description:
             "Tonazo csm, la antifija",
         image: "/dec.jpeg",
-        attendees: [1, 2, 3, 4, 5, 6, 7],
+        attendees: [1, 2, 3, 4, 5, 6],
         tiltClass: "tilt-right-sm",
     },
     {
