@@ -135,15 +135,27 @@ export const salidas: Salida[] = [
         tiltClass: "tilt-right-sm",
     },
     {
-        id: "salida-05",
+        id: "Webadas",
         pageNumber: 5,
+        title: "Webones",
+        date: "Febrero del 2026",
+        description:
+            "Salimos a webear bro",
+        image: "/ono.png",
+        emptyPhotoCaption: "NADA",
+        attendees: [1, 3, 4, 5, 6],
+        tiltClass: "tilt-left-sm",
+    },
+    {
+        id: "reu",
+        pageNumber: 6,
         title: "Cumple de Leish",
         date: "Noviembre del 2026",
         description: "Llegaron las antifallas",
         image: "/CumpleL.png", // Reemplaza null por "/nombre-de-tu-foto.jpg" cuando la subas a public/
         emptyPhotoCaption: "[completar foto]",
         attendees: [1, 2, 3, 4, 5, 6, 7],
-        tiltClass: "tilt-left-sm",
+        tiltClass: "tilt-right-sm",
     },
 ];
 
